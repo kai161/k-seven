@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { pages, languages, locale } from "./locale.js";
 import { page, href } from "./pages.js";
+import { pageMetadata } from "./seo.js";
 const hash = createHash("sha256")
   .update(fs.readFileSync("dist/china.jpg"))
   .digest("hex");
@@ -22,35 +23,17 @@ for (const lang of languages) {
   const strings = locale(lang).labels;
   if (strings.length !== 68 || strings.some((v) => !v)) throw Error(lang);
   for (const id of pages) {
-    const { html, name, description } = page(lang, id);
+    const { html, name } = page(lang, id);
     const canonical = origin + href(lang, id);
     const indexable = !["saved", "trip"].includes(id);
-    const seo = indexable
-      ? '<link rel="canonical" href="' +
-        canonical +
-        '">' +
-        [...languages, "x-default"]
-          .map(
-            (l) =>
-              '<link rel="alternate" hreflang="' +
-              l +
-              '" href="' +
-              origin +
-              href(l === "x-default" ? "en" : l, id) +
-              '">',
-          )
-          .join("")
-      : '<meta name="robots" content="noindex,follow">';
+    const seo = pageMetadata(lang, id, name, origin, indexable);
     if (indexable) links.push("<url><loc>" + canonical + "</loc></url>");
     const result = template
       .replace(
         'lang="en"',
         'lang="' + lang + '" dir="' + (lang === "ar" ? "rtl" : "ltr") + '"',
       )
-      .replace(
-        "<title>China Unfolds</title>",
-        `<title>${name} | China Unfolds</title><meta name="description" content="${description}"><meta property="og:title" content="${name} | China Unfolds"><meta property="og:description" content="${description}">${seo}`,
-      )
+      .replace("<title>China Unfolds</title>", () => seo)
       .replace(
         '<div id="app"></div>',
         () => '<div id="app">' + html + "</div>",

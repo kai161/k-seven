@@ -20,13 +20,19 @@ npm test
 npm run preview
 ```
 
-测试使用本机 Chrome。PowerShell 中设置 `$env:BROWSER_CHANNEL="msedge"` 可以切到 Edge。测试会启动临时预览服务器，遍历静态页和站内链接，按语言检查全国地图、岛屿定位、3D 加载、跨语言切换、搜索、收藏、分享及路线排序。桌面和小屏测试使用浏览器模拟，不涵盖真实设备系统分享和语音库。
+测试使用本机 Chrome。PowerShell 中设置 `$env:BROWSER_CHANNEL="msedge"` 可以切到 Edge。测试会检查 SEO 和首页语言选择，启动临时预览服务器，遍历静态页和站内链接，按语言检查全国地图、岛屿定位、3D 加载、跨语言切换、搜索、收藏、分享及路线排序。桌面和小屏测试使用浏览器模拟，不涵盖真实设备系统分享和语音库。
 
 ## Vercel 及自托管
 
 将本目录作为单个项目根目录导入 Vercel。构建命令为 `npm run build`，输出目录为 `dist`。无需数据库或运行时密钥。绑定正式域名后将 SITE_URL 设为带 https:// 的网站根地址并重新部署。没有设置时自动读取 VERCEL_PROJECT_PRODUCTION_URL 或 VERCEL_URL。在自有服务器上，先设置 SITE_URL 再构建，使用支持子目录 index.html 的静态服务托管 dist，启用 HTTPS。没有域名的本地构建使用相对 canonical，不生成 sitemap.xml。
 
-首页 / 与 /en/ 共用英文内容，规范网址为 /en/。各语言页生成 canonical、hreflang、x-default 和分享标题。收藏与共享行程采用 noindex，不进入 sitemap。分享用 URL 中的 stops 参数存放目的地顺序，不上传个人资料。用户可在新设备导入。浏览器不支持系统分享时可复制链接。
+## 站点地图与搜索
+
+有站点域名时，构建脚本生成 `/sitemap.xml`，并在 `/robots.txt` 中声明其绝对地址。各语言使用独立网址、自引用 canonical 和互相对应的 hreflang，x-default 指向相同内容的英文版。SEO 标题、摘要、分享图、网页和面包屑 JSON-LD 由 `seo.js` 在构建时生成。生产域名变更后应重新构建，确认站点地图指向正式域名。
+
+使用 `npm run test:seo` 单独校验构建产物。带域名构建时会检查站点地图和各语言公开页面一一对应、分享图文件存在、结构化数据中的导航路径可访问。无域名的本地构建只检查静态页面的标题、摘要、语言关联和索引设置。
+
+收藏与共享行程采用 noindex，不进入站点地图。分享用 URL 中的 stops 参数存放目的地顺序，不上传个人资料。用户可在新设备导入。浏览器不支持系统分享时可复制链接。
 
 ## 维护
 

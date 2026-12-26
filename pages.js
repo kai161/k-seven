@@ -155,13 +155,6 @@ ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terr
   }
   return {
     name,
-    description: id.startsWith("essentials")
-      ? t("check") + " · " + name
-      : p
-        ? desc(p)
-        : r
-          ? desc(places.find((q) => q[3] === id))
-          : L[6],
     html:
       header +
       "<main>" +
