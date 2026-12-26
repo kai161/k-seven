@@ -10,14 +10,33 @@ if (hash !== "8ae9c6e7f87105ac923bfb50e80c033c57d3c4a37913bd4f38c5e66113d66fea")
   throw Error(
     "Unexpected national map. Verify the complete original and approval number.",
   );
-const template = fs.readFileSync("dist/index.html", "utf8");
-const host =
-  process.env.SITE_URL ||
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ||
-  process.env.VERCEL_URL;
-const origin = host
-  ? new URL(host.includes("://") ? host : "https://" + host).origin
-  : "";
+const verification = process.env.GOOGLE_SITE_VERIFICATION?.trim() ||
+  "AZaCfRRnrlIfX7EmqNEB95VoHx_liXTTY4OfK33ogS8";
+if (verification && !/^[A-Za-z0-9_-]+$/.test(verification))
+  throw Error(
+    "GOOGLE_SITE_VERIFICATION must contain only the content value of the HTML tag",
+  );
+const template = fs
+  .readFileSync("dist/index.html", "utf8")
+  .replace(
+    "</head>",
+    verification
+      ? `<meta name="google-site-verification" content="${verification}"></head>`
+      : "</head>",
+  );
+// Keep preview and production builds on the same public canonical host.
+const host = process.env.SITE_URL?.trim() || "https://china.freetools.best";
+const site = new URL(host.includes("://") ? host : "https://" + host);
+if (
+  site.protocol !== "https:" ||
+  site.username ||
+  site.password ||
+  site.pathname !== "/" ||
+  site.search ||
+  site.hash
+)
+  throw Error("Set SITE_URL to the HTTPS origin without a path");
+const origin = site.origin;
 const links = [];
 for (const lang of languages) {
   const strings = locale(lang).labels;
@@ -27,7 +46,16 @@ for (const lang of languages) {
     const canonical = origin + href(lang, id);
     const indexable = !["saved", "trip"].includes(id);
     const seo = pageMetadata(lang, id, name, origin, indexable);
-    if (indexable) links.push("<url><loc>" + canonical + "</loc></url>");
+    if (indexable) {
+      const photo = seo.match(/property="og:image" content="([^"]+)"/)?.[1];
+      const image =
+        photo &&
+        photo.includes("/photos/places/") &&
+        html.includes(new URL(photo).pathname)
+          ? `<image:image><image:loc>${photo}</image:loc></image:image>`
+          : "";
+      links.push(`<url><loc>${canonical}</loc>${image}</url>`);
+    }
     const result = template
       .replace(
         'lang="en"',
@@ -50,7 +78,7 @@ for (const lang of languages) {
 if (origin)
   fs.writeFileSync(
     "dist/sitemap.xml",
-    '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+    '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' +
       links.join("") +
       "</urlset>",
   );

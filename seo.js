@@ -76,6 +76,77 @@ const escapeHTML = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 
+const searchSummaries = {
+  panda: [
+    "Compare morning and afternoon entry at Chengdu Panda Base, book with a passport and find the south gate from Panda Avenue station.",
+    "比较成都熊猫基地上午和下午入园时段，了解护照预约、退票方式，以及如何从熊猫大道站前往南门。",
+  ],
+  wall: [
+    "Plan a trip from Beijing to Mutianyu Great Wall. Check what admission covers, how to book with a passport and when to turn back on the ridge.",
+    "从北京出发游览慕田峪长城，了解护照预约、门票与摆渡车和缆车的区别，以及沿山脊步行的折返安排。",
+  ],
+  army: [
+    "Book a timed visit to the Terracotta Warriors with your passport. Plan your route through Pit 1 and take the shuttle to Lishan Garden.",
+    "用护照分时预约参观秦始皇兵马俑。从一号坑看军阵，再搭乘免费摆渡车前往丽山园，安排两个院区的游览时间。",
+  ],
+  river: [
+    "Choose the right pier for your Li River cruise from Guilin, check what the ticket covers and plan your return from Yangshuo.",
+    "分清磨盘山和竹江两个码头，了解桂林到阳朔漓江精华游的单程船票、航行时长与返程交通。",
+  ],
+  peaks: [
+    "Spend two days in Zhangjiajie National Forest Park. Start at the east gate for Yuanjiajie and Tianzi Mountain, then walk Golden Whip Stream from the south gate.",
+    "张家界国家森林公园两日路线，第一天从东门去袁家界和天子山，第二天从南门沿金鞭溪散步。了解门站选择与交通衔接。",
+  ],
+};
+const searchTitles = {
+  home: ["China Travel Guide & Interactive Map", "中国旅游指南与互动景点地图"],
+  regions: ["Where to Go in China by Region", "中国各地旅游景点与目的地推荐"],
+  routes: [
+    "China Itineraries for First Trips, Mountains and River Cities",
+    "中国自由行路线推荐｜经典初游、山野徒步与沿江城市",
+  ],
+  essentials: [
+    "First Trip to China: Visas, Payments and Transport",
+    "外国人来华旅行指南｜签证、支付与交通",
+  ],
+  "essentials/payments": [
+    "How to Pay in China with Alipay, WeChat Pay or Cash",
+    "外国游客在中国如何使用支付宝、微信支付和现金",
+  ],
+  "essentials/transport": [
+    "How to Book China Train Tickets with a Passport",
+    "外国游客如何用护照购买中国火车票",
+  ],
+  "essentials/entry": [
+    "China Visa and Transit Checklist for Travelers",
+    "来华签证与过境条件核对清单",
+  ],
+  "essentials/language": [
+    "Useful Mandarin Phrases for Traveling in China",
+    "来华旅行常用中文与离线沟通卡",
+  ],
+  wall: [
+    "Mutianyu Great Wall from Beijing: Tickets and Transport",
+    "北京慕田峪长城攻略｜门票、交通与游览路线",
+  ],
+  army: [
+    "Terracotta Warriors in Xi’an: Tickets and Visiting Guide",
+    "西安兵马俑攻略｜预约购票与丽山园参观路线",
+  ],
+  panda: [
+    "Chengdu Panda Base: Tickets, Opening Hours and Directions",
+    "成都大熊猫繁育研究基地攻略｜门票预约、开放时间与交通",
+  ],
+  peaks: [
+    "Zhangjiajie National Forest Park: Gates and Two-Day Route",
+    "张家界国家森林公园两日游｜门站选择与游览路线",
+  ],
+  river: [
+    "Guilin to Yangshuo Li River Cruise: Tickets and Piers",
+    "桂林到阳朔漓江游船攻略｜船票、码头与返程",
+  ],
+};
+
 export function pageMetadata(lang, id, name, origin, indexable) {
   const { labels, title, region, desc } = locale(lang);
   const j = languages.indexOf(lang);
@@ -112,9 +183,11 @@ export function pageMetadata(lang, id, name, origin, indexable) {
   } else if (id === "home") {
     context = labels[58];
   }
+  description = searchSummaries[id]?.[j] || description;
   if (id !== "home") trail.push([id, name]);
   const pageTitle =
-    (indexable ? name + " · " + context : name) + " | China Unfolds";
+    (searchTitles[id]?.[j] || (indexable ? name + " · " + context : name)) +
+    " | China Unfolds";
   const tags = [
     `<title>${escapeHTML(pageTitle)}</title>`,
     `<meta name="description" content="${escapeHTML(description)}">`,
@@ -125,6 +198,7 @@ export function pageMetadata(lang, id, name, origin, indexable) {
   ];
   if (!indexable)
     return tags.join("") + '<meta name="robots" content="noindex,follow">';
+  tags.push('<meta name="robots" content="max-image-preview:large">');
   tags.push(`<link rel="canonical" href="${canonical}">`);
   for (const code of [...languages, "x-default"]) {
     const url = origin + href(code === "x-default" ? "en" : code, id);
@@ -158,6 +232,12 @@ export function pageMetadata(lang, id, name, origin, indexable) {
     data.mainEntity = {
       "@type": "TouristAttraction",
       name,
+      alternateName: lang === "zh" ? place[1] : place[2],
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: place[6],
+        longitude: place[5],
+      },
       url: canonical,
       image,
     };

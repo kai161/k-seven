@@ -24,13 +24,13 @@ npm run preview
 
 ## Vercel 及自托管
 
-将本目录作为单个项目根目录导入 Vercel。构建命令为 `npm run build`，输出目录为 `dist`。无需数据库或运行时密钥。绑定正式域名后将 SITE_URL 设为带 https:// 的网站根地址并重新部署。没有设置时自动读取 VERCEL_PROJECT_PRODUCTION_URL 或 VERCEL_URL。在自有服务器上，先设置 SITE_URL 再构建，使用支持子目录 index.html 的静态服务托管 dist，启用 HTTPS。没有域名的本地构建使用相对 canonical，不生成 sitemap.xml。
+将本目录作为单个项目根目录导入 Vercel。构建命令为 `npm run build`，输出目录为 `dist`。无需数据库或运行时密钥。默认规范域名为 https://china.freetools.best。更换域名时可设置 SITE_URL 为新的 HTTPS 根地址并重新构建。预览域名不会自动写入站点地图。
 
 ## 站点地图与搜索
 
 有站点域名时，构建脚本生成 `/sitemap.xml`，并在 `/robots.txt` 中声明其绝对地址。各语言使用独立网址、自引用 canonical 和互相对应的 hreflang，x-default 指向相同内容的英文版。SEO 标题、摘要、分享图、网页和面包屑 JSON-LD 由 `seo.js` 在构建时生成。生产域名变更后应重新构建，确认站点地图指向正式域名。
 
-使用 `npm run test:seo` 单独校验构建产物。带域名构建时会检查站点地图和各语言公开页面一一对应、分享图文件存在、结构化数据中的导航路径可访问。无域名的本地构建只检查静态页面的标题、摘要、语言关联和索引设置。
+使用 `npm run test:seo` 单独校验构建产物。带域名构建时会检查站点地图和各语言公开页面一一对应、分享图文件存在、结构化数据中的导航路径可访问。
 
 收藏与共享行程采用 noindex，不进入站点地图。分享用 URL 中的 stops 参数存放目的地顺序，不上传个人资料。用户可在新设备导入。浏览器不支持系统分享时可复制链接。
 
@@ -95,3 +95,10 @@ npm run preview
 在 Vercel 对应项目的 Analytics 中启用 Web Analytics，然后发布生产版本。保留框架系统环境变量自动暴露设置。上线后在浏览器网络面板验证 /_vercel/insights/script.js 加载和页面访问请求，再到项目 Analytics 确认数据。[官方启用说明](https://vercel.com/docs/analytics/quickstart) · [Vite 环境变量](https://vercel.com/docs/environment-variables/framework-environment-variables)
 
 运行 node audit/analytics.mjs 可在本地模拟生产、预览和开发环境的脚本加载与 URL 过滤，测试不向外部发送数据。构建并在本地 4173 端口预览后，运行 node audit/home-features.mjs 与 node audit/autoplay.mjs 可检查轮播和分享。系统分享使用模拟接口验证。
+
+## Google Search Console
+
+1. 添加网址前缀 https://china.freetools.best/ 并选择 HTML 标记验证。
+2. build.mjs 已包含本站的 HTML 验证值，无需另设环境变量。若设置了 GOOGLE_SITE_VERIFICATION，它会覆盖默认值。重新部署后，检查 /en/ 和 /zh/ 的网页源代码均含该标签。验证通过后保留该值。
+3. 在 Search Console 点击验证并提交 https://china.freetools.best/sitemap.xml 。通过网址检查查看 /en/、/zh/、/en/panda/ 和 /en/essentials/ 的实时测试结果。提交站点地图不保证收录。
+4. 执行 npm run build 和 npm run test:seo 检查本地输出。测试包括公开页链接可达性、图片路径、规范域名和语言互链。收藏和共享行程保持 noindex。
