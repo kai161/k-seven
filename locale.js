@@ -1,14 +1,9 @@
+import { highlights } from "./highlights.js";
 import { topics } from "./guide-data.js";
 import { languages } from "./languages.js";
 import { extra, spotText } from "./spots.js";
 import { names } from "./data.js";
-import {
-  extraLabels,
-  extraNames,
-  extraDesc,
-  arabicRegions,
-  jaRegions,
-} from "./extra.js";
+import { extraLabels, extraNames, arabicRegions, jaRegions } from "./extra.js";
 import { moreLabels, morePlaces, koRegions } from "./more.js";
 export const displayNames = [
   "English",
@@ -176,14 +171,7 @@ Drag to rotate · Heights exaggerated|拖动旋转 · 高度已夸张显示|Arra
         : j >= 3
           ? extraNames[places.indexOf(p)][j - 3]
           : [p[1], p[2], translations[places.indexOf(p)][0]][j];
-  const desc = (p) =>
-    p.parent
-      ? spotText(p, j)[3]
-      : j >= 9
-        ? morePlaces[places.indexOf(p)][j - 6]
-        : j >= 3
-          ? extraDesc[places.indexOf(p)][j - 3]
-          : [p[7] + " " + p[8], ...translations[places.indexOf(p)].slice(1)][j];
+  const desc = (p) => (p.parent ? spotText(p, j)[3] : highlights[p[0]][j]);
   return { labels, t, region, title, desc };
 }
 export const themes = places.map((p, i) =>

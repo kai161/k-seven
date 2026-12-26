@@ -108,7 +108,7 @@ export function startAtlas(lang, setupMap, mark, observe) {
   const season = String(Math.floor(((new Date().getMonth() + 10) % 12) / 3));
   const items = all.map((p, i) => {
     const root = p.parent ? all.find((q) => q[0] === p.parent) : p;
-    const summary = visitInfo(lang, root[0], "", L, true);
+    const summary = visitInfo(lang, root[0], L, true);
     const type = p.parent
       ? ["15", "28", "08", "25", "15", "07"][p.k]
       : themes[i];

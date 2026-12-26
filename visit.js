@@ -1,3 +1,4 @@
+import { highlights } from "./highlights.js";
 import { languages } from "./locale.js";
 const words = {
   labels: [
@@ -493,7 +494,7 @@ const visits = {
   "victoria-peak": [1, "2–3", "23", 6, "Garden Road 花園道 → The Peak 山頂"],
   "ruins-of-st-pauls": [2, "1–2", "23", 2, "Largo do Senado 議事亭前地"],
 };
-export function visitInfo(lang, id, why, L, summary = false) {
+export function visitInfo(lang, id, L, summary = false) {
   const j = languages.indexOf(lang);
   const [interest, time, seasons, mode, route] = visits[id];
   const duration =
@@ -523,23 +524,8 @@ export function visitInfo(lang, id, why, L, summary = false) {
       "</bdi>",
     ...note.map((i) => words.notes[i][j]),
   ].join(" ");
-  if (id === "potala-palace")
-    why = [
-      "Look up from the square to see how the red and white palace walls follow the hillside.",
-      "站在广场上抬头看，红白两色的宫墙顺着山坡一层层垒上去。",
-      "Desde la plaza se ve cómo los muros rojos y blancos suben por la ladera.",
-      "Da praça, dá para ver as muralhas vermelhas e brancas subindo pela encosta.",
-      "Dari alun-alun, tampak dinding merah dan putih istana bertingkat di lereng bukit.",
-      "من الساحة ترى جدران القصر الحمراء والبيضاء تتدرج على سفح التل.",
-      "Depuis la place, on voit les murs rouges et blancs du palais s’étager sur la colline.",
-      "Vom Platz aus siehst du, wie sich die roten und weißen Palastmauern den Hang hinaufziehen.",
-      "広場から見上げると、赤と白の宮殿の壁が斜面に沿って幾重にも重なります。",
-      "Vanaf het plein zie je de rode en witte paleismuren trapsgewijs de helling op lopen.",
-      "Dalla piazza si vedono le mura rosse e bianche del palazzo salire lungo il pendio.",
-      "광장에서 올려다보면 언덕을 따라 붉고 흰 궁벽이 층층이 이어져요.",
-    ][j];
   const values = [
-    why,
+    highlights[id][j],
     words.interests[interest][j],
     duration,
     [...seasons].map((n) => L[35 + Number(n)]).join(" / "),

@@ -154,8 +154,8 @@ const records = [
     "1",
     104.044,
     30.647,
-    "傍晚逛小吃街",
-    "Evening snack stalls",
+    "入夜后灯笼照亮木铺面，窄巷里一摊挨一摊卖着四川小吃。",
+    "Lanterns light the wooden shopfronts and stalls selling Sichuan snacks along the narrow lanes.",
   ],
   [
     "bund",
@@ -802,8 +802,8 @@ const records = [
     "2",
     109.521,
     18.22,
-    "沿沙滩走到海湾边",
-    "Sandy bay walk",
+    "两端的岬角把沙滩围成一道弧线，椰树后面就是三亚市区的高楼。",
+    "The beach curves between two headlands, with Sanya’s high-rises just behind the palms.",
   ],
   [
     "yalong-bay",
@@ -922,8 +922,8 @@ const records = [
     "1",
     94.675,
     40.14,
-    "敦煌街头小吃",
-    "Dunhuang street food",
+    "夜市里烤羊肉串的炭火香飘过摊位，配上一杯敦煌特色的酸甜杏皮水。",
+    "The night market pairs smoky lamb skewers with a local favourite, chilled apricot peel tea.",
   ],
   [
     "peaks",
@@ -1114,8 +1114,8 @@ const records = [
     "1",
     117.46,
     49.59,
-    "满洲里的边城街景",
-    "Border town streets",
+    "沿街彩色楼房下，中俄双语招牌记录着满洲里的边贸日常。",
+    "Russian and Chinese shop signs share the street beneath colourful façades in this border town.",
   ],
   [
     "changbai-mountain",
@@ -1198,8 +1198,8 @@ const records = [
     "1",
     115.994,
     29.717,
-    "湖畔看烟水亭",
-    "Yanshui Pavilion",
+    "九曲桥从湖岸折向烟水亭，隔水望去，亭阁的翘檐在湖面上勾出倒影。",
+    "A zigzag bridge links the lakeshore to Yanshui Pavilion, whose upturned eaves stand out against the water.",
   ],
   [
     "mount-tai",
@@ -1318,8 +1318,8 @@ const records = [
     "1",
     120.93,
     23.848,
-    "码头旁的小吃摊",
-    "Food stalls by the pier",
+    "碼頭後的巷子裡飄著烤山豬肉的香氣，沿街還能喝到日月潭一帶出產的紅茶。",
+    "The lanes behind the pier are lined with stalls grilling mountain pork and selling black tea grown around Sun Moon Lake.",
   ],
 ];
 export const extra = records.map(

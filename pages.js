@@ -89,12 +89,12 @@ export function page(lang, id, list = []) {
       .sort((a, b) => distance(a, p) - distance(b, p))
       .slice(0, 3);
     body = `<article class="wrap detail">${link(p[3], icon("back") + region(p[3]), "crumb")}
-<section class="feature"><figure>${shot(p, lang, title, true)}${caption(p, lang)}</figure><div>${heading(name, alternate(p, lang))}${row(btn("save", L[10], "dark", "heart"), share)}${visitInfo(lang, id, lang === "en" ? p[7] : desc(p), L)}${helper(p)}</div></section>
+<section class="feature"><figure>${shot(p, lang, title, true)}${caption(p, lang)}</figure><div>${heading(name, alternate(p, lang))}${row(btn("save", L[10], "dark", "heart"), share)}${visitInfo(lang, id, L)}${helper(p)}</div></section>
 ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terrain}${slot("detail")}
 <section class="near"><h2>${t("next")}</h2><p>${L[23]}</p>${near.map((q) => link(q[0], placePreview(q) + title(q) + "<span>" + distance(p, q) + " km</span>" + icon("next"))).join("")}</section><a href="${url("home")}#atlas" class="line">${L[57]}</a></article>`;
   } else if (r) {
     const local = places.filter((q) => q[3] === id);
-    body = `<article class="wrap region">${link("regions", icon("back") + L[1], "crumb")}${row(heading(name, lang === "zh" ? id.replaceAll("-", " ") : local[0][4]), share)}${local.length === 1 ? `<section class="region-highlight">${cards(local)}${visitInfo(lang, local[0][0], lang === "en" ? local[0][7] : desc(local[0]), L)}</section>` : `<p>${desc(local[0])}</p>${cards(local)}`}${local.map((q) => moreSpots(q, lang, L)).join("")}${terrain}${slot("region")}<a class="line" href="${url("home")}#atlas">${L[57]}</a></article>`;
+    body = `<article class="wrap region">${link("regions", icon("back") + L[1], "crumb")}${row(heading(name, lang === "zh" ? id.replaceAll("-", " ") : local[0][4]), share)}${local.length === 1 ? `<section class="region-highlight">${cards(local)}${visitInfo(lang, local[0][0], L)}</section>` : `<p>${desc(local[0])}</p>${cards(local)}`}${local.map((q) => moreSpots(q, lang, L)).join("")}${terrain}${slot("region")}<a class="line" href="${url("home")}#atlas">${L[57]}</a></article>`;
   } else if (id === "regions") {
     body =
       '<article class="wrap">' +

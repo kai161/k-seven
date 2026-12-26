@@ -132,16 +132,16 @@
     "사찰 마당과 찻집"
   ],
   "锦里古街": [
-    "Puestos nocturnos",
-    "Barracas à noite",
-    "Jajanan malam",
-    "أكشاك الطعام ليلاً",
-    "Échoppes du soir",
-    "Abendliche Imbissstände",
-    "夕暮れの屋台",
-    "Avondkraampjes",
-    "Bancarelle serali",
-    "저녁 먹거리 노점"
+    "Faroles sobre fachadas de madera y puestos de bocados de Sichuan",
+    "Lanternas sobre lojas de madeira e barracas de petiscos de Sichuan",
+    "Lentera di atas toko kayu dan kios jajanan Sichuan",
+    "فوانيس فوق الدكاكين الخشبية وأكشاك أطعمة سيتشوان",
+    "Lampions sur les échoppes en bois et spécialités du Sichuan",
+    "Laternen über Holzfassaden und Imbissständen mit Sichuan-Spezialitäten",
+    "提灯に照らされた木造の店先と四川小吃の屋台",
+    "Lampions boven houten winkels en kraampjes met snacks uit Sichuan",
+    "Lanterne sulle botteghe di legno e bancarelle di specialità del Sichuan",
+    "등불이 비추는 목조 상점과 쓰촨 간식 노점"
   ],
   "豫园": [
     "Roca de jade perforada",
@@ -780,16 +780,16 @@
     "싼야만 일몰"
   ],
   "大东海": [
-    "Paseo por la playa",
-    "Caminhada na praia",
-    "Jalan di pantai",
-    "نزهة شاطئية",
-    "Balade sur la plage",
-    "Strandspaziergang",
-    "砂浜散歩",
-    "Strandwandeling",
-    "Passeggiata sulla spiaggia",
-    "해변 산책"
+    "Entre dos cabos, la playa se curva ante las palmeras y los edificios de Sanya.",
+    "A praia se curva entre dois promontórios, com os prédios de Sanya atrás dos coqueiros.",
+    "Pantai melengkung di antara dua tanjung dengan gedung Sanya di balik pohon kelapa.",
+    "ينحني الشاطئ بين رأسين وتظهر أبراج سانيا خلف النخيل.",
+    "La plage s’incurve entre deux caps, les tours de Sanya derrière les cocotiers.",
+    "Hinter dem Strandbogen zwischen zwei Landzungen ragen Sanyas Hochhäuser über die Palmen.",
+    "岬に囲まれた弧状の砂浜からヤシ越しに三亜の高層ビルが見えます。",
+    "Het strand buigt tussen twee kapen, met de flats van Sanya achter de palmen.",
+    "La spiaggia curva fra due promontori con i palazzi di Sanya dietro le palme.",
+    "두 곶 사이로 휜 해변의 야자수 너머에 싼야 시가지가 보입니다."
   ],
   "天涯海角": [
     "Rocas con inscripciones",
@@ -900,16 +900,16 @@
     "실크로드 유물"
   ],
   "沙洲夜市": [
-    "Comida callejera",
-    "Comida de rua",
-    "Jajanan kaki lima",
-    "مأكولات الشارع",
-    "Cuisine de rue",
-    "Garküchen",
-    "敦煌の屋台",
-    "Straateten",
-    "Cibo di strada",
-    "길거리 음식"
+    "Brochetas de cordero con bebida fría de albaricoque",
+    "Espetinhos de cordeiro com refresco de damasco",
+    "Sate domba dan minuman aprikot dingin",
+    "أسياخ لحم الضأن وشراب المشمش البارد",
+    "Brochettes d’agneau et boisson fraîche à l’abricot",
+    "Lammspieße und ein kühles Aprikosengetränk",
+    "羊肉の串焼きと冷たい杏皮水",
+    "Lamsspiesjes met een koele abrikozendrank",
+    "Spiedini di agnello e bibita fresca all’albicocca",
+    "양꼬치와 시원한 살구 음료"
   ],
   "天门山": [
     "Arco natural",
@@ -1092,16 +1092,16 @@
     "호숫가 초원"
   ],
   "满洲里中苏金街": [
-    "Ciudad fronteriza",
-    "Cidade fronteiriça",
-    "Kota perbatasan",
-    "مدينة حدودية",
-    "Ville frontalière",
-    "Grenzstadt",
-    "国境の街並み",
-    "Grensstad",
-    "Città di confine",
-    "국경 도시 풍경"
+    "Rótulos chinos y rusos en fachadas de colores",
+    "Placas em chinês e russo nas fachadas coloridas",
+    "Papan toko berbahasa Mandarin dan Rusia di deretan bangunan berwarna-warni",
+    "لافتات صينية وروسية على واجهات ملونة",
+    "Enseignes en chinois et en russe sur les façades colorées",
+    "Chinesische und russische Ladenschilder an bunten Fassaden",
+    "色鮮やかな建物に並ぶ中国語とロシア語の看板",
+    "Chinese en Russische winkelborden op kleurrijke gevels",
+    "Insegne cinesi e russe sulle facciate colorate",
+    "알록달록한 건물에 나란히 걸린 중국어와 러시아어 간판"
   ],
   "美人松公园": [
     "Pinos altos",
@@ -1176,16 +1176,16 @@
     "장강 전망"
   ],
   "甘棠湖": [
-    "Pabellón Yanshui",
-    "Pavilhão Yanshui",
-    "Paviliun Yanshui",
-    "جناح يانشوي",
-    "Pavillon Yanshui",
-    "Yanshui-Pavillon",
-    "煙水亭",
-    "Yanshuipaviljoen",
-    "Padiglione Yanshui",
-    "연수정"
+    "Un puente en zigzag lleva al pabellón Yanshui sobre el lago",
+    "Ponte em zigue-zague até o pavilhão Yanshui no lago",
+    "Jembatan berkelok menuju Paviliun Yanshui di danau",
+    "جسر متعرج يصل ضفة البحيرة بجناح يانشوي",
+    "Pont en zigzag vers le pavillon Yanshui sur le lac",
+    "Zickzackbrücke zum Yanshui-Pavillon im See",
+    "湖上の煙水亭へ続く九曲橋",
+    "Zigzagbrug naar het Yanshui-paviljoen op het meer",
+    "Ponte a zigzag verso il padiglione Yanshui sul lago",
+    "호수 위 옌수이정으로 이어지는 구곡교"
   ],
   "岱庙": [
     "Murales de Tiankuang",
@@ -1296,15 +1296,15 @@
     "사원에서 본 호수"
   ],
   "伊達邵老街": [
-    "Puestos del muelle",
-    "Barracas do cais",
-    "Jajanan dermaga",
-    "أكشاك الرصيف",
-    "Échoppes du quai",
-    "Imbissstände am Anleger",
-    "船着場の屋台",
-    "Kraampjes bij de pier",
-    "Bancarelle al molo",
-    "선착장 먹거리"
+    "Cerdo a la parrilla y té negro local junto al muelle",
+    "Carne suína grelhada e chá preto local no cais",
+    "Babi panggang dan teh hitam lokal di dekat dermaga",
+    "أكشاك لحم الخنزير المشوي والشاي الأسود المحلي قرب الرصيف",
+    "Porc grillé et thé noir local près de l’embarcadère",
+    "Gegrilltes Schweinefleisch und lokaler Schwarztee am Anleger",
+    "船着場近くの豚肉の炭火焼きと日月潭紅茶",
+    "Gegrild varkensvlees en lokale zwarte thee bij de pier",
+    "Maiale alla griglia e tè nero locale vicino al molo",
+    "선착장 근처 돼지고기구이와 현지 홍차"
   ]
 }
