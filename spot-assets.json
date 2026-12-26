@@ -1,0 +1,582 @@
+{
+  "wall": {
+    "photo": true,
+    "terrain": true
+  },
+  "lake": {
+    "photo": true,
+    "terrain": true
+  },
+  "army": {
+    "photo": true,
+    "terrain": true
+  },
+  "valley": {
+    "photo": true,
+    "terrain": true
+  },
+  "panda": {
+    "photo": true,
+    "terrain": true
+  },
+  "peaks": {
+    "photo": true,
+    "terrain": true
+  },
+  "town": {
+    "photo": true,
+    "terrain": true
+  },
+  "river": {
+    "photo": true,
+    "terrain": true
+  },
+  "bund": {
+    "photo": true,
+    "terrain": true
+  },
+  "forest": {
+    "photo": true,
+    "terrain": true
+  },
+  "haihe-river": {
+    "photo": true,
+    "terrain": true
+  },
+  "chengde-mountain-resort": {
+    "photo": true,
+    "terrain": true
+  },
+  "pingyao": {
+    "photo": true,
+    "terrain": true
+  },
+  "hulunbuir-grassland": {
+    "photo": true,
+    "terrain": true
+  },
+  "shenyang-imperial-palace": {
+    "photo": true,
+    "terrain": true
+  },
+  "changbai-mountain": {
+    "photo": true,
+    "terrain": true
+  },
+  "saint-sophia-cathedral": {
+    "photo": true,
+    "terrain": true
+  },
+  "humble-administrators-garden": {
+    "photo": true,
+    "terrain": true
+  },
+  "west-lake": {
+    "photo": true,
+    "terrain": true
+  },
+  "huangshan": {
+    "photo": true,
+    "terrain": true
+  },
+  "gulangyu": {
+    "photo": true,
+    "terrain": true
+  },
+  "mount-lu": {
+    "photo": true,
+    "terrain": true
+  },
+  "mount-tai": {
+    "photo": true,
+    "terrain": true
+  },
+  "longmen-grottoes": {
+    "photo": true,
+    "terrain": true
+  },
+  "yellow-crane-tower": {
+    "photo": true,
+    "terrain": true
+  },
+  "shamian-island": {
+    "photo": true,
+    "terrain": true
+  },
+  "yalong-bay": {
+    "photo": true,
+    "terrain": true
+  },
+  "hongya-cave": {
+    "photo": true,
+    "terrain": true
+  },
+  "huangguoshu-falls": {
+    "photo": true,
+    "terrain": true
+  },
+  "potala-palace": {
+    "photo": true,
+    "terrain": true
+  },
+  "mogao-caves": {
+    "photo": true,
+    "terrain": true
+  },
+  "qinghai-lake": {
+    "photo": true,
+    "terrain": true
+  },
+  "shapotou": {
+    "photo": true,
+    "terrain": true
+  },
+  "sun-moon-lake": {
+    "photo": true,
+    "terrain": true
+  },
+  "victoria-peak": {
+    "photo": true,
+    "terrain": true
+  },
+  "ruins-of-st-pauls": {
+    "photo": true,
+    "terrain": true
+  },
+  "wall-forbidden-city": {
+    "photo": true,
+    "terrain": true
+  },
+  "wall-jingshan": {
+    "photo": true,
+    "terrain": true
+  },
+  "wall-tiantan": {
+    "photo": true,
+    "terrain": true
+  },
+  "wall-yiheyuan": {
+    "photo": true,
+    "terrain": true
+  },
+  "wall-shichahai": {
+    "photo": true,
+    "terrain": true
+  },
+  "wall-yonghegong": {
+    "photo": true,
+    "terrain": true
+  },
+  "panda-wuhou-ci": {
+    "photo": true,
+    "terrain": true
+  },
+  "panda-du-fu-caotang": {
+    "photo": true,
+    "terrain": true
+  },
+  "panda-renmin-park": {
+    "photo": true,
+    "terrain": true
+  },
+  "panda-kuanzhai-xiangzi": {
+    "photo": true,
+    "terrain": true
+  },
+  "panda-wenshu-yuan": {
+    "photo": true,
+    "terrain": true
+  },
+  "panda-jinli": {
+    "photo": true,
+    "terrain": true
+  },
+  "bund-yu-garden": {
+    "photo": true,
+    "terrain": true
+  },
+  "bund-shanghai-museum-east": {
+    "photo": true,
+    "terrain": true
+  },
+  "bund-wukang-road": {
+    "photo": true,
+    "terrain": true
+  },
+  "bund-lujiazui": {
+    "photo": true,
+    "terrain": true
+  },
+  "bund-power-station-of-art": {
+    "photo": true,
+    "terrain": true
+  },
+  "army-yongning-gate": {
+    "photo": true,
+    "terrain": true
+  },
+  "army-dayanta": {
+    "photo": true,
+    "terrain": true
+  },
+  "army-shaanxi-history-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "army-datang-everbright-city": {
+    "photo": true,
+    "terrain": true
+  },
+  "hongya-cave-shancheng-trail": {
+    "photo": true,
+    "terrain": true
+  },
+  "hongya-cave-eling-park": {
+    "photo": true,
+    "terrain": true
+  },
+  "hongya-cave-three-gorges-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "hongya-cave-ciqikou": {
+    "photo": true,
+    "terrain": true
+  },
+  "shamian-island-chen-clan-academy": {
+    "photo": true,
+    "terrain": true
+  },
+  "shamian-island-yuexiu-park": {
+    "photo": true,
+    "terrain": true
+  },
+  "shamian-island-yongqing-fang": {
+    "photo": true,
+    "terrain": true
+  },
+  "shamian-island-canton-tower": {
+    "photo": true,
+    "terrain": true
+  },
+  "west-lake-lingyin": {
+    "photo": true,
+    "terrain": true
+  },
+  "west-lake-xixi": {
+    "photo": true,
+    "terrain": true
+  },
+  "west-lake-china-national-tea-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "west-lake-hefang-street": {
+    "photo": true,
+    "terrain": true
+  },
+  "humble-administrators-garden-suzhou-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "humble-administrators-garden-pingjiang-road": {
+    "photo": true,
+    "terrain": true
+  },
+  "humble-administrators-garden-lingering-garden": {
+    "photo": true,
+    "terrain": true
+  },
+  "humble-administrators-garden-tiger-hill": {
+    "photo": true,
+    "terrain": true
+  },
+  "yellow-crane-tower-hubei-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "yellow-crane-tower-donghu-greenway": {
+    "photo": true,
+    "terrain": true
+  },
+  "yellow-crane-tower-jianghan-road": {
+    "photo": true,
+    "terrain": true
+  },
+  "haihe-river-wudadao": {
+    "photo": true,
+    "terrain": true
+  },
+  "haihe-river-guwenhua-jie": {
+    "photo": true,
+    "terrain": true
+  },
+  "haihe-river-tianjin-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "gulangyu-nanputuo": {
+    "photo": true,
+    "terrain": true
+  },
+  "gulangyu-shapowei": {
+    "photo": true,
+    "terrain": true
+  },
+  "gulangyu-xiamen-botanical-garden": {
+    "photo": true,
+    "terrain": true
+  },
+  "forest-cuihu": {
+    "photo": true,
+    "terrain": true
+  },
+  "forest-yunnan-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "forest-haigeng-park": {
+    "photo": true,
+    "terrain": true
+  },
+  "saint-sophia-cathedral-zhongyang-dajie": {
+    "photo": true,
+    "terrain": true
+  },
+  "saint-sophia-cathedral-sun-island": {
+    "photo": true,
+    "terrain": true
+  },
+  "saint-sophia-cathedral-stalin-park": {
+    "photo": true,
+    "terrain": true
+  },
+  "victoria-peak-avenue-of-stars": {
+    "photo": true,
+    "terrain": true
+  },
+  "victoria-peak-tai-kwun": {
+    "photo": true,
+    "terrain": true
+  },
+  "victoria-peak-hong-kong-park": {
+    "photo": true,
+    "terrain": true
+  },
+  "ruins-of-st-pauls-a-ma-temple": {
+    "photo": true,
+    "terrain": true
+  },
+  "ruins-of-st-pauls-macao-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "ruins-of-st-pauls-guia-fortress": {
+    "photo": true,
+    "terrain": true
+  },
+  "town-heilongtan": {
+    "photo": true,
+    "terrain": true
+  },
+  "town-shuhe": {
+    "photo": true,
+    "terrain": true
+  },
+  "town-baisha": {
+    "photo": true,
+    "terrain": true
+  },
+  "river-elephant-trunk-hill": {
+    "photo": true,
+    "terrain": true
+  },
+  "river-reed-flute-cave": {
+    "photo": true,
+    "terrain": true
+  },
+  "river-dongxi-xiang": {
+    "photo": true,
+    "terrain": true
+  },
+  "yalong-bay-luhuitou": {
+    "photo": true,
+    "terrain": true
+  },
+  "yalong-bay-dadonghai": {
+    "photo": true,
+    "terrain": true
+  },
+  "yalong-bay-tianya-haijiao": {
+    "photo": true,
+    "terrain": true
+  },
+  "shenyang-imperial-palace-beiling-park": {
+    "photo": true,
+    "terrain": true
+  },
+  "shenyang-imperial-palace-liaoning-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "shenyang-imperial-palace-zhongjie": {
+    "photo": true,
+    "terrain": true
+  },
+  "longmen-grottoes-baima-si": {
+    "photo": true,
+    "terrain": true
+  },
+  "longmen-grottoes-luoyang-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "longmen-grottoes-luoyi": {
+    "photo": true,
+    "terrain": true
+  },
+  "mogao-caves-mingsha-shan": {
+    "photo": true,
+    "terrain": true
+  },
+  "mogao-caves-dunhuang-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "mogao-caves-shazhou-night-market": {
+    "photo": true,
+    "terrain": true
+  },
+  "peaks-tianmen-shan": {
+    "photo": true,
+    "terrain": true
+  },
+  "peaks-huanglong-cave": {
+    "photo": true,
+    "terrain": true
+  },
+  "peaks-baofeng-lake": {
+    "photo": true,
+    "terrain": true
+  },
+  "potala-palace-jokhang": {
+    "photo": true,
+    "terrain": true
+  },
+  "potala-palace-barkhor": {
+    "photo": true,
+    "terrain": true
+  },
+  "potala-palace-norbulingka": {
+    "photo": true,
+    "terrain": true
+  },
+  "lake-wucaitan": {
+    "photo": true,
+    "terrain": true
+  },
+  "lake-hemu": {
+    "photo": true,
+    "terrain": true
+  },
+  "valley-wuhua-hai": {
+    "photo": true,
+    "terrain": true
+  },
+  "valley-nuorilang": {
+    "photo": true,
+    "terrain": true
+  },
+  "chengde-mountain-resort-puning-si": {
+    "photo": true,
+    "terrain": true
+  },
+  "chengde-mountain-resort-putuo-zongcheng": {
+    "photo": true,
+    "terrain": true
+  },
+  "pingyao-rishengchang": {
+    "photo": true,
+    "terrain": true
+  },
+  "pingyao-shuanglin-si": {
+    "photo": true,
+    "terrain": true
+  },
+  "hulunbuir-grassland-hulun-lake": {
+    "photo": true,
+    "terrain": true
+  },
+  "hulunbuir-grassland-manzhouli": {
+    "photo": true,
+    "terrain": true
+  },
+  "changbai-mountain-meirensong-park": {
+    "photo": true,
+    "terrain": true
+  },
+  "changbai-mountain-merganser-park": {
+    "photo": true,
+    "terrain": true
+  },
+  "huangshan-hongcun": {
+    "photo": true,
+    "terrain": true
+  },
+  "huangshan-xidi": {
+    "photo": true,
+    "terrain": true
+  },
+  "huangshan-tunxi": {
+    "photo": true,
+    "terrain": true
+  },
+  "mount-lu-xunyang-lou": {
+    "photo": true,
+    "terrain": true
+  },
+  "mount-lu-gantang-lake": {
+    "photo": true,
+    "terrain": true
+  },
+  "mount-tai-dai-temple": {
+    "photo": true,
+    "terrain": true
+  },
+  "mount-tai-tianwai-cun": {
+    "photo": true,
+    "terrain": true
+  },
+  "huangguoshu-falls-longgong": {
+    "photo": true,
+    "terrain": true
+  },
+  "huangguoshu-falls-tianlong-tunpu": {
+    "photo": true,
+    "terrain": true
+  },
+  "qinghai-lake-kumbum": {
+    "photo": true,
+    "terrain": true
+  },
+  "qinghai-lake-qinghai-museum": {
+    "photo": true,
+    "terrain": true
+  },
+  "shapotou-gao-miao": {
+    "photo": true,
+    "terrain": true
+  },
+  "shapotou-drum-tower": {
+    "photo": true,
+    "terrain": true
+  },
+  "sun-moon-lake-wenwu-temple": {
+    "photo": true,
+    "terrain": true
+  },
+  "sun-moon-lake-ita-thao": {
+    "photo": true,
+    "terrain": true
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "wall": {
+    "url": "https://www.pexels.com/photo/great-wall-of-china-during-serene-sunset-35521703/",
+    "author": "Rain Lü",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "lake": {
+    "url": "https://www.pexels.com/photo/scenic-autumn-view-of-kanas-river-in-xinjiang-30123499/",
+    "author": "WANG Jared",
+    "focus": 50,
+    "width": 1400,
+    "height": 935
+  },
+  "army": {
+    "url": "https://www.pexels.com/photo/the-terracotta-army-of-emperor-qin-shi-huang-s-mausoleum-5342720/",
+    "author": "Robert Stokoe",
+    "focus": 50,
+    "width": 1400,
+    "height": 922
+  },
+  "valley": {
+    "url": "https://www.pexels.com/photo/scenic-autumn-view-of-jiuzhaigou-valley-lake-34619129/",
+    "author": "David Tran",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "panda": {
+    "url": "https://www.pexels.com/photo/giant-panda-resting-in-chengdu-china-36784241/",
+    "author": "Mario Cikarski",
+    "focus": 43,
+    "width": 1400,
+    "height": 2099
+  },
+  "peaks": {
+    "url": "https://www.pexels.com/photo/spectacular-view-of-zhangjiajie-sandstone-pillars-34683509/",
+    "author": "David Tran",
+    "focus": 50,
+    "width": 1400,
+    "height": 934
+  },
+  "town": {
+    "url": "https://www.pexels.com/photo/town-in-china-10670163/",
+    "author": "Franklin David",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "river": {
+    "url": "https://www.pexels.com/photo/high-angle-view-of-a-river-in-a-green-hilly-landscape-24246259/",
+    "author": "fei wang",
+    "focus": 50,
+    "width": 1400,
+    "height": 2100
+  },
+  "bund": {
+    "url": "https://www.pexels.com/photo/iconic-skyline-of-shanghai-at-dusk-38733794/",
+    "author": "Cencial _",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "forest": {
+    "url": "https://www.pexels.com/photo/naigu-stone-forest-in-china-5505099/",
+    "author": "Mike van Schoonderwalt",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "haihe-river": {
+    "url": "https://www.pexels.com/photo/tianjin-eye-ferris-wheel-over-hai-river-panorama-30109735/",
+    "author": "强 王",
+    "focus": 50,
+    "width": 1400,
+    "height": 1050
+  },
+  "chengde-mountain-resort": {
+    "url": "https://www.pexels.com/photo/aerial-photo-of-a-landscape-over-the-mountain-resort-of-chengde-in-hebei-province-china-12956279/",
+    "author": "Greece-China News",
+    "focus": 50,
+    "width": 1400,
+    "height": 1050
+  },
+  "pingyao": {
+    "url": "https://www.pexels.com/photo/ornamented-buildings-in-pingyao-in-china-18506159/",
+    "author": "zhou shen",
+    "focus": 50,
+    "width": 1400,
+    "height": 934
+  },
+  "hulunbuir-grassland": {
+    "url": "https://www.pexels.com/photo/traditional-yurts-in-inner-mongolia-s-vast-grasslands-35497983/",
+    "author": "Eric Prouzet",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "shenyang-imperial-palace": {
+    "url": "https://www.pexels.com/photo/entrance-of-shenyang-imperial-palace-16730527/",
+    "author": "Lan Yao",
+    "focus": 77,
+    "width": 1400,
+    "height": 2100
+  },
+  "changbai-mountain": {
+    "url": "https://www.pexels.com/photo/scenic-view-of-heaven-lake-at-changbai-mountain-38986536/",
+    "author": "ravencrow BI",
+    "focus": 58,
+    "width": 1400,
+    "height": 1867
+  },
+  "saint-sophia-cathedral": {
+    "url": "https://www.pexels.com/photo/st-sophia-cathedral-in-harbin-china-30769795/",
+    "author": "Da Na",
+    "focus": 20,
+    "width": 1400,
+    "height": 937
+  },
+  "humble-administrators-garden": {
+    "url": "https://www.pexels.com/photo/humble-administrator-s-garden-15415001/",
+    "author": "清风 明月",
+    "focus": 50,
+    "width": 1400,
+    "height": 1049
+  },
+  "west-lake": {
+    "url": "https://www.pexels.com/photo/scenic-view-of-west-lake-with-pagoda-and-tourists-35025699/",
+    "author": "Yudi Ding",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "huangshan": {
+    "url": "https://www.pexels.com/photo/breathtaking-view-of-huangshan-mountain-peaks-33921415/",
+    "author": "Yan Zhang",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "gulangyu": {
+    "url": "https://www.pexels.com/photo/scenic-aerial-view-of-gulangyu-island-landscape-37714925/",
+    "author": "toter yau",
+    "focus": 50,
+    "width": 1400,
+    "height": 1050
+  },
+  "mount-lu": {
+    "url": "https://www.pexels.com/photo/misty-aerial-view-of-lushan-mountain-china-34376752/",
+    "author": "日新 李",
+    "focus": 50,
+    "width": 1400,
+    "height": 788
+  },
+  "mount-tai": {
+    "url": "https://www.pexels.com/photo/crowded-staircase-at-mount-tai-in-winter-35896086/",
+    "author": "Andy Lee",
+    "focus": 63,
+    "width": 1400,
+    "height": 2099
+  },
+  "longmen-grottoes": {
+    "url": "https://www.pexels.com/photo/buddha-statues-in-the-longmen-grottoes-8508726/",
+    "author": "Chao Xu",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "yellow-crane-tower": {
+    "url": "https://www.pexels.com/photo/stunning-view-of-yellow-crane-tower-in-wuhan-38800037/",
+    "author": "Nova Rose",
+    "focus": 52,
+    "width": 1400,
+    "height": 1867
+  },
+  "shamian-island": {
+    "url": "https://www.pexels.com/photo/colonial-architecture-on-shamian-island-guangzhou-36626300/",
+    "author": "Hossein Ghaedi",
+    "focus": 38,
+    "width": 1400,
+    "height": 2100
+  },
+  "yalong-bay": {
+    "url": "https://www.pexels.com/photo/sea-shore-under-blue-sky-15120505/",
+    "author": "yoca lu",
+    "focus": 50,
+    "width": 1400,
+    "height": 1867
+  },
+  "hongya-cave": {
+    "url": "https://www.pexels.com/photo/amazing-night-view-of-the-hongyadong-commercial-district-chongqing-china-14785197/",
+    "author": "Tom Zhou",
+    "focus": 50,
+    "width": 1400,
+    "height": 934
+  },
+  "huangguoshu-falls": {
+    "url": "https://www.pexels.com/photo/waterfall-and-trees-on-the-cliff-8776832/",
+    "author": "Collins Zhao",
+    "focus": 50,
+    "width": 1400,
+    "height": 1050
+  },
+  "potala-palace": {
+    "url": "https://www.pexels.com/photo/majestic-view-of-the-potala-palace-in-lhasa-38462384/",
+    "author": "INDU BIKASH SARKER",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "mogao-caves": {
+    "url": "https://www.pexels.com/photo/view-of-the-mogao-caves-dunhuang-china-25974825/",
+    "author": "Manta paopao",
+    "focus": 42,
+    "width": 1400,
+    "height": 933
+  },
+  "qinghai-lake": {
+    "url": "https://www.pexels.com/photo/scenic-mountain-landscape-by-qinghai-lake-china-31811948/",
+    "author": "JackerKun",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "shapotou": {
+    "url": "https://www.pexels.com/photo/dune-on-a-desert-in-sunlight-20470198/",
+    "author": "QISHU ZHU",
+    "focus": 50,
+    "width": 1400,
+    "height": 2100
+  },
+  "sun-moon-lake": {
+    "url": "https://www.pexels.com/photo/traditional-archway-at-sun-moon-lake-taiwan-34661081/",
+    "author": "David Tran",
+    "focus": 50,
+    "width": 1400,
+    "height": 934
+  },
+  "victoria-peak": {
+    "url": "https://www.pexels.com/photo/hong-kong-skyline-view-from-victoria-peak-40494876/",
+    "author": "HONG SON",
+    "focus": 50,
+    "width": 1400,
+    "height": 933
+  },
+  "ruins-of-st-pauls": {
+    "url": "https://www.pexels.com/photo/tourists-in-front-of-the-ruins-of-saint-paul-catholic-complex-santo-antonio-china-18826615/",
+    "author": "Costa Karabelas",
+    "focus": 50,
+    "width": 1400,
+    "height": 907
+  }
+}

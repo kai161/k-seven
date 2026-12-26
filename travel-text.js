@@ -1,0 +1,56 @@
+﻿import { languages } from "./locale.js";
+const copy = {
+  discover:
+    "What would you like to discover?|你想发现怎样的中国？|¿Qué te gustaría descubrir?|O que você quer descobrir?|Apa yang ingin Anda jelajahi?|ماذا تود أن تستكشف؟|Que souhaitez-vous découvrir ?|Was möchtest du entdecken?|どんな中国に出会いたい？|Wat wil je ontdekken?|Cosa vuoi scoprire?|어떤 중국을 만나고 싶나요?",
+  wildlife:
+    "Wildlife|动物生态|Fauna|Fauna|Satwa|الحياة البرية|Faune|Tierwelt|動物|Dieren|Fauna|동물",
+  food: "Food|美食|Comida|Comida|Kuliner|الطعام|Cuisine|Essen|グルメ|Eten|Cucina|음식",
+  culture:
+    "Culture|文化|Cultura|Cultura|Budaya|الثقافة|Culture|Kultur|文化|Cultuur|Cultura|문화",
+  towns:
+    "Old towns|古镇古村|Cascos antiguos|Vilas antigas|Kota tua|بلدات قديمة|Vieux bourgs|Altstädte|古い町並み|Oude stadjes|Borghi|고도",
+  adventure:
+    "Outdoors|户外探险|Aventura|Aventura|Petualangan|مغامرات|Aventure|Abenteuer|アウトドア|Avontuur|Avventura|야외 활동",
+  photo:
+    "Photography|摄影|Fotografía|Fotografia|Fotografi|التصوير|Photo|Fotografie|写真|Fotografie|Fotografia|사진",
+  gems: "Hidden gems|小众秘境|Joyas ocultas|Tesouros ocultos|Permata tersembunyi|كنوز خفية|Pépites|Geheimtipps|穴場|Verborgen parels|Tesori nascosti|숨은 명소",
+  beach:
+    "Beaches|海岛沙滩|Playas|Praias|Pantai|الشواطئ|Plages|Strände|ビーチ|Stranden|Spiagge|해변",
+  iconic:
+    "Classics|经典目的地|Clásicos|Clássicos|Klasik|الأشهر|Classiques|Klassiker|定番|Klassiekers|Classici|대표 명소",
+  season:
+    "This season|当季推荐|De temporada|Nesta estação|Musim ini|هذا الموسم|De saison|Diese Saison|今の季節|Dit seizoen|In stagione|이번 계절",
+  clear:
+    "Reset|重置|Restablecer|Redefinir|Atur ulang|إعادة ضبط|Réinitialiser|Zurücksetzen|リセット|Herstellen|Ripristina|초기화",
+  list: "List|列表|Lista|Lista|Daftar|قائمة|Liste|Liste|一覧|Lijst|Elenco|목록",
+  add: "Add to trip|加入行程|Añadir al viaje|Adicionar à viagem|Tambah ke perjalanan|أضف للرحلة|Ajouter au voyage|Zur Reise hinzufügen|旅程に追加|Aan reis toevoegen|Aggiungi al viaggio|일정에 추가",
+  next: "Next destination|下一站|Próximo destino|Próximo destino|Tujuan berikutnya|الوجهة التالية|Prochaine étape|Nächstes Ziel|次の目的地|Volgende bestemming|Prossima tappa|다음 목적지",
+  essentials:
+    "Travel essentials|旅行必备|Guía práctica|Guia prático|Panduan praktis|أساسيات السفر|Guide pratique|Reisetipps|旅の準備|Reisgids|Guida pratica|여행 준비",
+  check:
+    "Travel checklist|出发准备清单|Lista de viaje|Lista de viagem|Daftar persiapan|قائمة السفر|Liste de voyage|Reisecheckliste|準備リスト|Reischecklist|Lista di viaggio|여행 체크리스트",
+  before:
+    "Before booking|预订前|Antes de reservar|Antes de reservar|Sebelum memesan|قبل الحجز|Avant de réserver|Vor der Buchung|予約前|Voor het boeken|Prima di prenotare|예약 전",
+  departureDate: "Departure date|出发日期|Fecha de salida|Data de partida|Tanggal keberangkatan|تاريخ المغادرة|Date de départ|Abreisedatum|出発日|Vertrekdatum|Data di partenza|출발일",
+  depart:
+    "Before departure|出发前|Antes de salir|Antes de partir|Sebelum berangkat|قبل المغادرة|Avant le départ|Vor der Abreise|出発前|Voor vertrek|Prima di partire|출발 전",
+  arrive:
+    "On arrival|抵达后|Al llegar|Na chegada|Saat tiba|عند الوصول|À l’arrivée|Bei Ankunft|到着時|Bij aankomst|All’arrivo|도착 후",
+  source:
+    "Official sources|官方来源|Fuentes oficiales|Fontes oficiais|Sumber resmi|مصادر رسمية|Sources officielles|Offizielle Quellen|公式情報|Officiële bronnen|Fonti ufficiali|공식 출처",
+  verify:
+    "Check dates, prices and entry rules before booking.|预订前请复核开放时间、费用与入场要求。|Confirma horarios, precios y acceso antes de reservar.|Confira horários, preços e acesso antes de reservar.|Periksa jadwal, harga, dan syarat masuk.|تحقق من المواعيد والأسعار وشروط الدخول قبل الحجز.|Vérifiez horaires, tarifs et accès avant de réserver.|Vor Buchung Zeiten, Preise und Zugang prüfen.|予約前に時間・料金・入場条件をご確認ください。|Controleer tijden, prijzen en toegang voor je boekt.|Verifica orari, prezzi e accesso prima di prenotare.|예약 전 시간과 요금, 입장 조건을 확인하세요.",
+  tickets:
+    "Tickets & entry|门票与预约|Entradas y acceso|Ingressos e acesso|Tiket dan akses|التذاكر والدخول|Billets et accès|Eintritt & Tickets|入場と予約|Tickets en toegang|Biglietti e accesso|입장권과 예약",
+  plan: "Suggested itinerary|推荐游览路线|Itinerario sugerido|Roteiro sugerido|Rencana kunjungan|مسار مقترح|Parcours conseillé|Routenvorschlag|モデルコース|Aanbevolen route|Itinerario consigliato|추천 코스",
+  taxi: "Please take me here.|请带我去这里。|Lléveme aquí, por favor.|Por favor, leve-me aqui.|Tolong antar saya ke sini.|خذني إلى هنا من فضلك.|Emmenez-moi ici, s’il vous plaît.|Bitte fahren Sie mich hierhin.|ここまでお願いします。|Breng me hierheen, alstublieft.|Mi porti qui, per favore.|여기로 가 주세요.",
+  download:
+    "Save offline|离线保存|Guardar sin conexión|Salvar offline|Simpan luring|حفظ دون اتصال|Enregistrer hors ligne|Offline speichern|オフライン保存|Offline opslaan|Salva offline|오프라인 저장",
+  country:
+    "Passport country or region|护照签发国家或地区|País o región del pasaporte|País ou região do passaporte|Negara atau wilayah paspor|بلد أو منطقة جواز السفر|Pays ou région du passeport|Passland oder Region|旅券の発行国・地域|Paspoortland of regio|Paese o regione del passaporto|여권 발급 국가 또는 지역",
+  budget:
+    "Daily budget|每日预算|Presupuesto diario|Orçamento diário|Anggaran harian|الميزانية اليومية|Budget journalier|Tagesbudget|1日の予算|Dagbudget|Budget giornaliero|하루 예산",
+  days: "Days|天数|Días|Dias|Hari|أيام|Jours|Tage|日数|Dagen|Giorni|일수",
+};
+export const translate = (lang) => (key) =>
+  copy[key].split("|")[languages.indexOf(lang)];

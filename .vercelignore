@@ -1,0 +1,9 @@
+sources/
+/*.png
+/*.log
+/second-check.jpg
+*.zip
+dist/
+node_modules/
+audit/
+.taste-skill/

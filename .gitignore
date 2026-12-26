@@ -1,0 +1,51 @@
+# Dependencies, build output and caches
+node_modules/
+dist/
+.vite/
+.vite-temp/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Machine-specific settings and secrets
+.env*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.local
+
+# Local design reviews, screenshots and exported archives
+.taste-skill/
+/audit/*
+!/audit/*.mjs
+/*.png
+/second-check.jpg
+*.zip
+
+# Downloaded originals, one-off photo selection and editorial drafts
+/sources/
+/first.mjs
+/first-*.mjs
+/third.mjs
+/third-*.mjs
+/first.json
+/second.json
+/third.json
+/spot-coverage.csv
+/destination-copy-draft.*.md
+/destination-copy.md
+
+# Retired illustration and terrain exports. Current terrain is in public/relief.
+/public/prints/
+/public/terrain/
+/public/photos/terrain.webp

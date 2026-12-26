@@ -1,0 +1,330 @@
+import { initSharing } from "./sharing.js";
+import { initExperience } from "./immersive.js";
+import "./immersive.css";
+import { startAtlas } from "./atlas.js";
+import { initGuide } from "./essentials.js";
+import { photoLabel } from "./photo-view.js";
+import { icon } from "./ui.js";
+import { startCarousel } from "./carousel.js";
+import { inject } from "@vercel/analytics";
+import { page, href } from "./pages.js";
+import { languages, locale, themes, pages } from "./locale.js";
+import { all as places } from "./spots.js";
+import { setupMap } from "./map.js";
+if (import.meta.env.PROD && import.meta.env.VITE_VERCEL_ENV === "production") {
+  inject({
+    mode: "production",
+    beforeSend(event) {
+      // Retain page and language, never send search terms or itinerary IDs.
+      const url = new URL(event.url, location.origin);
+      return { ...event, url: url.origin + url.pathname };
+    },
+  });
+}
+const [, code, ...parts] = location.pathname.split("/");
+const key = parts.filter(Boolean).join("/");
+const lang = languages.includes(code) ? code : "en",
+  id = pages.includes(key) ? key : "home";
+const { labels: L, title, region } = locale(lang);
+const $ = (s) => document.querySelector(s);
+const clean = (items) =>
+  Array.isArray(items)
+    ? [...new Set(items)].filter((k) => places.some((q) => q[0] === k))
+    : [];
+let saved = [];
+try {
+  saved = clean(JSON.parse(localStorage.getItem("unfolds-v1")));
+} catch {}
+const stops = clean(
+  new URLSearchParams(location.search).get("stops")?.split(","),
+);
+const content =
+  $("#app").children.length && !["trip", "saved"].includes(id)
+    ? { name: document.title.split(" | ")[0] }
+    : page(lang, id, id === "saved" ? saved : stops);
+if (!$("#app").children.length || ["trip", "saved"].includes(id))
+  $("#app").innerHTML = content.html;
+document.title = content.name + " | China Unfolds";
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+$("#language").onchange = (e) =>
+  location.assign(href(e.target.value, id) + location.search + location.hash);
+const p = places.find((q) => q[0] === id);
+function persist() {
+  try {
+    localStorage.setItem("unfolds-v1", JSON.stringify(saved));
+    return true;
+  } catch {
+    alert(L[64]);
+    return false;
+  }
+}
+const navSaved = $('#nav a[href$="/saved/"]');
+const countBadge = document.createElement("span");
+navSaved.append(countBadge);
+function mark() {
+  countBadge.textContent = saved.length ? " (" + saved.length + ")" : "";
+  document
+    .querySelectorAll(".favorite,[data-key][data-action=save]")
+    .forEach((el) => {
+      const key = el.dataset.key,
+        active = saved.includes(key);
+      el.setAttribute("aria-pressed", active);
+      el.title =
+        (active ? L[42] : L[10]) +
+        " · " +
+        title(places.find((q) => q[0] === key));
+      el.setAttribute("aria-label", el.title);
+    });
+
+  if (p) {
+    const el = $("[data-action=save]");
+    el.setAttribute("aria-pressed", saved.includes(id));
+    el.innerHTML = icon("heart") + (saved.includes(id) ? L[2] : L[10]);
+  }
+}
+mark();
+function refreshSaved() {
+  try {
+    const next = clean(JSON.parse(localStorage.getItem("unfolds-v1")));
+    if (id === "saved" && next.join() !== saved.join()) location.reload();
+    else {
+      saved = next;
+      mark();
+    }
+  } catch {}
+}
+window.addEventListener("pageshow", refreshSaved);
+window.addEventListener("storage", refreshSaved);
+const notice = document.createElement("div");
+notice.className = "notice";
+notice.setAttribute("role", "status");
+document.body.append(notice);
+let timeout;
+let theme = 14,
+  expanded = false;
+function filter() {
+  const q = $("#find input").value.trim().toLowerCase();
+  let count = 0;
+  document.querySelectorAll(".grid a").forEach((a) => {
+    const i = places.findIndex((q) => q[0] === a.parentElement.dataset.slug);
+    const ok =
+      (theme === 14 ||
+        (places[i].parent
+          ? [16, 17, 15, 17, 16, 15][places[i].k]
+          : themes[i]) === theme) &&
+      [
+        ...places[i].slice(1, 5),
+        places[i].city,
+        title(places[i]),
+        region(places[i][3]),
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(q);
+    a.parentElement.hidden =
+      !ok || (!expanded && !q && theme === 14 && count >= 8);
+    if (ok) count++;
+  });
+  $("#empty").hidden = count > 0;
+  $("#expand").hidden = !!q || theme !== 14;
+}
+if (id === "home") {
+  startAtlas(lang, setupMap, mark, observe);
+  filter();
+  window.addEventListener("pageshow", filter);
+  document
+    .querySelectorAll(".filters button")
+    .forEach((b, i) => b.setAttribute("aria-pressed", i === 0));
+  $("#expand").onclick = () => {
+    expanded = !expanded;
+    filter();
+    $("#expand").setAttribute("aria-expanded", expanded);
+    if (!expanded) {
+      $("#find").focus();
+      $("#find").scrollIntoView();
+    } else {
+      document.querySelectorAll(".grid a")[8].focus();
+    }
+  };
+  $("#find input").oninput = filter;
+}
+initGuide(lang, L);
+initExperience();
+const openShare = initSharing(L, content.name);
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-action]");
+  if (!b) return;
+  const a = b.dataset.action;
+  const target =
+    p || places.find((q) => q[0] === b.closest("[data-place]")?.dataset.place);
+  if (a === "share") {
+    const link =
+      id === "saved" && saved.length
+        ? location.origin + href(lang, "trip") + "?stops=" + saved.join(",")
+        : location.href;
+    openShare(link);
+    return;
+  }
+  if (a === "copy") {
+    try {
+      await navigator.clipboard.writeText(target[2]);
+      b.textContent = L[13] + " ✓";
+    } catch {
+      openShare(target[2], false);
+    }
+  }
+  if (a === "add" || a === "save") {
+    const key = b.dataset.key || id,
+      previous = saved;
+    saved =
+      a === "add"
+        ? clean([...saved, key])
+        : saved.includes(key)
+          ? saved.filter((k) => k !== key)
+          : saved.concat(key);
+    if (!persist()) {
+      saved = previous;
+      return;
+    }
+    mark();
+    if (a === "add") return location.assign(href(lang, "saved"));
+    if (id === "saved") {
+      location.reload();
+      return;
+    }
+    notice.innerHTML =
+      '<a href="' +
+      href(lang, "saved") +
+      '">' +
+      icon("heart") +
+      " " +
+      L[2] +
+      " (" +
+      saved.length +
+      ") · " +
+      title(places.find((q) => q[0] === key)) +
+      "</a>";
+    clearTimeout(timeout);
+    timeout = setTimeout(() => notice.replaceChildren(), 2800);
+  }
+  if (a === "import") {
+    saved = clean([...stops, ...saved]);
+    if (persist()) location.assign(href(lang, "saved"));
+  }
+  if (a.startsWith("remove-") || a.startsWith("up-")) {
+    const i = Number(a.split("-")[1]);
+    if (a.startsWith("remove")) saved.splice(i, 1);
+    else [saved[i], saved[i - 1]] = [saved[i - 1], saved[i]];
+    if (persist()) location.reload();
+  }
+  if (a === "speak") {
+    try {
+      const s = new SpeechSynthesisUtterance(target[2]);
+      s.lang = "zh-CN";
+      s.onerror = () => ($("output").textContent = L[43]);
+      speechSynthesis.cancel();
+      speechSynthesis.speak(s);
+    } catch {
+      $("output").textContent = L[43];
+    }
+  }
+  if (+a >= 14 && +a <= 17) {
+    theme = +a;
+    filter();
+  }
+  if (+a) {
+    b.parentElement.querySelectorAll("button").forEach((btn) => {
+      btn.classList.toggle("on", btn === b);
+      btn.setAttribute("aria-pressed", btn === b);
+    });
+  }
+});
+const reliefId =
+  p?.[0] ||
+  places.find((q) => q[3] === id)?.[0] ||
+  (id === "home" ? "peaks" : null);
+if (p?.parent) {
+  terrain(p, L);
+} else if (reliefId) {
+  const box = document.createElement("div");
+  box.className = "relief";
+  const label = photoLabel(lang) + " / " + L[65];
+  const desc = L[66];
+  box.innerHTML =
+    '<button class="toggle" aria-expanded="false">' +
+    label +
+    " · " +
+    title(places.find((q) => q[0] === reliefId)) +
+    '</button><div hidden><div class="terrain-view"><canvas aria-label="' +
+    label +
+    '"></canvas><span class="landmark"></span></div><div class="row"><small>' +
+    desc +
+    '</small><button class="reset">' +
+    L[28] +
+    '</button></div><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen · SRTM / NASA · GMTED2010 / USGS ↗</a></div>';
+  $("[data-terrain]").append(box);
+  const panel = box.querySelector("div"),
+    btn = box.querySelector(".toggle");
+  let loaded = false;
+  btn.onclick = async () => {
+    panel.hidden = !panel.hidden;
+    btn.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) box.scrollIntoView({ block: "nearest" });
+    if (loaded) return;
+    loaded = true;
+    try {
+      const { showRelief } = await import("./viewer.js");
+      box.querySelector(".reset").onclick = await showRelief(
+        box.querySelector("canvas"),
+        reliefId,
+        title(places.find((q) => q[0] === reliefId)),
+        lang,
+        L,
+      );
+    } catch {
+      panel.textContent = L[67];
+    }
+  };
+}
+if (reliefId) {
+  const preview = document.querySelector(".mountains figure");
+  if (preview) {
+    preview.tabIndex = 0;
+    preview.setAttribute("role", "button");
+    preview.setAttribute("aria-label", $(".toggle").textContent);
+    preview.onclick = () => $(".toggle").click();
+    preview.onkeydown = (e) => {
+      if (["Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        preview.click();
+      }
+    };
+  }
+  if (location.hash === "#terrain") document.querySelector(".toggle").click();
+}
+const menu = $("#menu");
+function showMenu(open) {
+  menu.setAttribute("aria-expanded", open);
+  $("#nav").classList.toggle("open", open);
+}
+menu.onclick = () => {
+  const open = menu.getAttribute("aria-expanded") !== "true";
+  showMenu(open);
+  if (open) $("#nav a").focus();
+};
+document.addEventListener("focusin", (e) => {
+  if (!e.target.closest("header")) showMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    showMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target)) showMenu(false);
+});
+if (id === "home") startCarousel($(".hero"), languages.indexOf(lang));
+import { observe, terrain } from "./spot-media.js";
+observe();
