@@ -4,6 +4,7 @@ import { languages, locale } from "./locale.js";
 import { topics, headings, notes, shortNotes } from "./guide-data.js";
 import { translate } from "./travel-text.js";
 import { href } from "./pages.js";
+import { guidePaths, journey } from "./journeys.js";
 
 // Used at build time only. Each row describes the home, directory and routes pages.
 const overview = {
@@ -154,6 +155,7 @@ export function pageMetadata(lang, id, name, origin, indexable) {
   const isRegion = regions.includes(id);
   const local = isRegion ? all.filter((p) => p[3] === id) : [];
   const topic = topics.indexOf(id.split("/")[1]);
+  const guide = guidePaths.includes(id) && journey(lang, id);
   const list = (items) => new Intl.ListFormat(lang).format(items);
   const path = href(lang, id);
   const canonical = origin + path;
@@ -184,6 +186,11 @@ export function pageMetadata(lang, id, name, origin, indexable) {
     context = labels[58];
   }
   description = searchSummaries[id]?.[j] || description;
+  if (guide) {
+    description = guide.description;
+    context = guide.n ? guide.route : labels[18];
+    if (guide.n) trail.push(["guides", guide.s[0]]);
+  }
   if (id !== "home") trail.push([id, name]);
   const pageTitle =
     (searchTitles[id]?.[j] || (indexable ? name + " · " + context : name)) +
@@ -206,7 +213,8 @@ export function pageMetadata(lang, id, name, origin, indexable) {
   }
   if (!origin) return tags.join("");
 
-  const subject = place || local[0];
+  const subject =
+    place || local[0] || (guide && all.find((p) => p[0] === guide.hero));
   const image =
     origin +
     (subject

@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
+    "indexnow": "node indexnow.mjs",
+    "test:guides": "node test-guides.mjs",
     "test": "node test-seo.mjs && node test.mjs",
     "test:seo": "node test-seo.mjs",
     "test:travel": "node test-travel.mjs",

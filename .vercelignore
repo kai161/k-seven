@@ -1,4 +1,5 @@
 sources/
+.indexnow-state.json
 /*.png
 /*.log
 /second-check.jpg

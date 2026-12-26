@@ -1,5 +1,6 @@
 # Dependencies, build output and caches
 node_modules/
+.indexnow-state.json
 dist/
 .vite/
 .vite-temp/

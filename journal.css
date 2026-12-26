@@ -1,0 +1,111 @@
+﻿.journal {
+  overflow-wrap: anywhere;
+}
+.journal > section {
+  margin-bottom: clamp(42px, 6vw, 90px);
+}
+.journal h2 {
+  font-size: clamp(28px, 3vw, 44px);
+  margin-bottom: 24px;
+}
+.journal p {
+  line-height: 1.7;
+  color: var(--soft);
+  max-width: 65ch;
+}
+.journey-lead,
+.journey-city,
+.journey-options,
+.journey-menu {
+  display: grid;
+  gap: var(--gap);
+}
+.journey-lead {
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+}
+.journey-lead h1 {
+  font-size: clamp(38px, 4.6vw, 74px);
+  margin: 0 0 18px;
+}
+.journey-lead p {
+  margin: 14px 0 24px;
+  max-width: 45ch;
+}
+.journal .photo {
+  border-radius: var(--radius);
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.45;
+}
+.journey-city {
+  grid-template-columns: 1fr 2.2fr;
+  border-top: 1px solid var(--edge);
+  padding-top: 32px;
+}
+.journey-city section + section {
+  border-top: 1px solid var(--edge);
+  padding-top: 24px;
+  margin-top: 24px;
+}
+.journey-city small {
+  color: var(--accent);
+  font-weight: 650;
+}
+.journey-city h3 {
+  margin: 8px 0;
+  font-size: clamp(21px, 2vw, 28px);
+}
+.journey-city a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 4px;
+}
+.journal a:not(.dark):hover {
+  color: var(--accent);
+}
+.journey-options,
+.journey-menu {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.journey-options h3,
+.journey-menu a,
+.prepare h2 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+.journey-options h3 {
+  margin: 16px 0 4px;
+  font-size: 23px;
+}
+.journey-menu {
+  row-gap: 0;
+}
+.journey-menu a {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--edge);
+}
+.journal svg {
+  flex: none;
+}
+#length {
+  scroll-margin-top: 90px;
+  margin-top: 48px;
+}
+@media (max-width: 760px) {
+  .journey-lead,
+  .journey-city {
+    grid-template-columns: 1fr;
+  }
+  .journey-city h2 {
+    margin: 0;
+  }
+  .journey-lead .photo {
+    aspect-ratio: 1.8;
+  }
+}

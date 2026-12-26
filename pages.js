@@ -1,4 +1,6 @@
 import { shareDialog } from "./sharing.js";
+import { journey, guidePaths } from "./journeys.js";
+import { renderJourney } from "./journey-page.js";
 import { experience } from "./immersive.js";
 import { topics, headings } from "./guide-data.js";
 import { atlasHead } from "./atlas.js";
@@ -34,15 +36,18 @@ export function page(lang, id, list = []) {
     r = regions.includes(id);
   const t = translate(lang);
   const topic = id.split("/")[1];
-  const name = topic
-    ? headings[languages.indexOf(lang)].split("|")[topics.indexOf(topic)]
-    : id === "essentials"
-      ? t("essentials")
-      : p
-        ? title(p)
-        : r
-          ? region(id)
-          : L[{ home: 61, regions: 1, saved: 2, routes: 18, trip: 53 }[id]];
+  const guideTitle = journey(lang, "guides").name;
+  const name = guidePaths.includes(id)
+    ? journey(lang, id).name
+    : topic
+      ? headings[languages.indexOf(lang)].split("|")[topics.indexOf(topic)]
+      : id === "essentials"
+        ? t("essentials")
+        : p
+          ? title(p)
+          : r
+            ? region(id)
+            : L[{ home: 61, regions: 1, saved: 2, routes: 18, trip: 53 }[id]];
   const language = `<label class="language">${icon("globe")}<span>${displayNames[languages.indexOf(lang)]}</span><b>${lang.split("-")[0].toUpperCase()}</b>${icon("down")}<select id="language" aria-label="Language / 语言 / Idioma" dir="auto">${languages.map((l, i) => `<option value="${l}" ${l === lang ? "selected" : ""}>${displayNames[i]}</option>`).join("")}</select></label>`;
   const header = `<header><div class="wrap bar">${link("home", brand, "brand")}<nav id="nav"><a href="${url("home")}#atlas">${L[0]}</a>${["regions", "routes", "essentials", "saved"].map((k, i) => link(k, k === "essentials" ? t(k) : (k === "saved" ? icon("heart") : "") + L[[1, 18, 0, 2][i]], id === k || (r && k === "regions") ? "current" : "")).join("")}</nav><div class="utility"><button aria-label="${L[3]}" title="${L[3]}" data-action="share">${icon("share")}</button>${language}<button id="menu" aria-label="${L[1]} / ${L[18]}" aria-controls="nav" aria-expanded="false">${icon("menu")}</button></div></div></header>`;
 
@@ -70,7 +75,7 @@ export function page(lang, id, list = []) {
     body = `${cover(slides, languages.indexOf(lang), L, title, region, url)}
 <div class="wrap flow">
 <section id="atlas" tabindex="-1">${atlasHead(lang, L)}<div class="map-panel"><div class="tools">${view("out", 32, "minus") + view("in", 31, "plus") + view("reset", 28) + view("tilt", 45, "tilt")}<button data-full aria-pressed="false" aria-label="${["Fullscreen", "全屏", "Pantalla completa", "Tela cheia", "Layar penuh", "ملء الشاشة", "Plein écran", "Vollbild", "全画面", "Volledig scherm", "Schermo intero", "전체 화면"][languages.indexOf(lang)]}">${icon("full")}</button></div>${mapMarkup(L, region, url)}<div class="islands">${view("east", 29) + view("south", 30)}</div><div class="credit">GS(2019)1818 · <a href="/china.jpg" target="_blank">${L[33]}</a></div></div></section>
-<section class="prepare"><h2>${t("essentials")}</h2>${link("essentials", t("check") + icon("next"), "dark")}</section>${slot("after-map")}
+<section class="prepare"><h2>${link("guides", guideTitle + icon("next"))}</h2>${link("essentials", t("check") + icon("next"), "dark")}</section>${slot("after-map")}
 <section id="find" tabindex="-1">${row("<h2>" + L[8] + "</h2>", '<label class="search-field">' + icon("search") + '<input type="search" aria-label="' + L[56] + '" placeholder="' + L[9] + '"></label>')}
 <div class="filters">${[14, 15, 16, 17].map((n) => btn(n, L[n], n === 14 ? "on" : "")).join("")}</div><p id="empty" hidden>${L[26]}</p>${cards([...new Set([0, 5, 8, 4, 2, 3, 7, 29].map((i) => places[i]).concat(all))])}<button id="expand" class="line" aria-expanded="false">${L[14]} · ${all.length} ${icon("down")}</button></section>
 <section class="mountains"><div><h2>${title(places[5])}</h2><p>${desc(places[5])}</p>${terrain}<div class="models">${[0, 8].map((i) => `<a href="${url(places[i][0])}#tour">${title(places[i])} · 360° / 4K</a>`).join("")}</div></div><figure><img class="photo" loading="lazy" src="/photos/places/peaks-1400.webp" alt="${L[65]}"></figure></section>
@@ -78,6 +83,8 @@ export function page(lang, id, list = []) {
 
 <section class="helper"><div><h2>${title(places[8])}</h2><p>${alternate(places[8], lang)}</p>${helper(places[8])}</div><figure>${photo("bund")}</figure></section>
 <section class="plan">${icon("heart")}<div><h2>${L[40]}</h2><p>${L[27]}</p></div>${link("saved", L[2], "dark")}</section></div>`;
+  } else if (guidePaths.includes(id)) {
+    body = renderJourney(lang, id);
   } else if (id.startsWith("essentials")) {
     body = guide(lang, L, topic);
   } else if (p?.parent) {
@@ -120,6 +127,7 @@ ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terr
     body =
       '<article class="wrap">' +
       heading(name) +
+      link("guides", guideTitle + icon("next"), "line") +
       routes.map(itinerary).join("") +
       "</article>";
   } else {

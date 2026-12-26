@@ -1,5 +1,6 @@
 import { highlights } from "./highlights.js";
 import { topics } from "./guide-data.js";
+import { guidePaths } from "./journeys.js";
 import { languages } from "./languages.js";
 import { extra, spotText } from "./spots.js";
 import { names } from "./data.js";
@@ -187,6 +188,7 @@ export const routes = [
   [10, 24, 27, 8],
 ];
 export const pages = [
+  ...guidePaths,
   "essentials",
   ...topics.map((x) => "essentials/" + x),
   "home",

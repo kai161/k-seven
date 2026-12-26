@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { key } from "./indexnow.mjs";
 import { createHash } from "node:crypto";
 import { pages, languages, locale } from "./locale.js";
 import { page, href } from "./pages.js";
@@ -10,7 +11,8 @@ if (hash !== "8ae9c6e7f87105ac923bfb50e80c033c57d3c4a37913bd4f38c5e66113d66fea")
   throw Error(
     "Unexpected national map. Verify the complete original and approval number.",
   );
-const verification = process.env.GOOGLE_SITE_VERIFICATION?.trim() ||
+const verification =
+  process.env.GOOGLE_SITE_VERIFICATION?.trim() ||
   "AZaCfRRnrlIfX7EmqNEB95VoHx_liXTTY4OfK33ogS8";
 if (verification && !/^[A-Za-z0-9_-]+$/.test(verification))
   throw Error(
@@ -38,6 +40,7 @@ if (
   throw Error("Set SITE_URL to the HTTPS origin without a path");
 const origin = site.origin;
 const links = [];
+const fingerprints = {};
 for (const lang of languages) {
   const strings = locale(lang).labels;
   if (strings.length !== 68 || strings.some((v) => !v)) throw Error(lang);
@@ -47,6 +50,10 @@ for (const lang of languages) {
     const indexable = !["saved", "trip"].includes(id);
     const seo = pageMetadata(lang, id, name, origin, indexable);
     if (indexable) {
+      const main = html.match(/<main>([\s\S]*?)<\/main>/)[1];
+      fingerprints[href(lang, id)] = createHash("sha256")
+        .update(seo + main)
+        .digest("hex");
       const photo = seo.match(/property="og:image" content="([^"]+)"/)?.[1];
       const image =
         photo &&
@@ -75,6 +82,15 @@ for (const lang of languages) {
       fs.writeFileSync("dist/index.html", result);
   }
 }
+fs.writeFileSync("dist/" + key + ".txt", key);
+fs.writeFileSync(
+  "dist/indexnow.json",
+  JSON.stringify({
+    origin,
+    revision: process.env.VERCEL_GIT_COMMIT_SHA || null,
+    pages: fingerprints,
+  }),
+);
 if (origin)
   fs.writeFileSync(
     "dist/sitemap.xml",
