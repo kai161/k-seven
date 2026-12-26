@@ -1,4 +1,5 @@
 import { serveBuild } from "./static-preview.mjs";
+import { testLanguageRouting } from "./test-language.mjs";
 import { chromium } from "playwright";
 import { preview } from "vite";
 import assert from "node:assert/strict";
@@ -26,6 +27,7 @@ try {
   browser = await chromium.launch({
     channel: process.env.BROWSER_CHANNEL || "chrome",
   });
+  await testLanguageRouting(browser, base);
   for (const [width, lang] of languages.map((l) => [
     l === "en" ? 1280 : l === "zh" ? 390 : 360,
     l,

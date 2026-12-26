@@ -9,6 +9,7 @@ import { startCarousel } from "./carousel.js";
 import { inject } from "@vercel/analytics";
 import { page, href } from "./pages.js";
 import { languages, locale, themes, pages } from "./locale.js";
+import { languageCookie } from "./languages.js";
 import { all as places } from "./spots.js";
 import { setupMap } from "./map.js";
 if (import.meta.env.PROD && import.meta.env.VITE_VERCEL_ENV === "production") {
@@ -47,8 +48,17 @@ if (!$("#app").children.length || ["trip", "saved"].includes(id))
 document.title = content.name + " | China Unfolds";
 document.documentElement.lang = lang;
 document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-$("#language").onchange = (e) =>
-  location.assign(href(e.target.value, id) + location.search + location.hash);
+$("#language").onchange = (e) => {
+  const selected = e.target.value;
+  if (!languages.includes(selected)) return;
+  try {
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = `${languageCookie}=${selected}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+  } catch {
+    // The language switch still works when the browser blocks cookies.
+  }
+  location.assign(href(selected, id) + location.search + location.hash);
+};
 const p = places.find((q) => q[0] === id);
 function persist() {
   try {

@@ -1,6 +1,12 @@
 ﻿# China Unfolds
 
-一个 Vite 静态站点，所有语言共用页面组件、景点 ID、收藏和行程。默认英语。语言切换保留当前路径和行程参数。
+一个 Vite 静态站点，所有语言共用页面组件、景点 ID、收藏和行程。语言切换保留当前路径、查询参数和锚点。
+
+## 语言选择
+
+只有访问根路径 `/` 时才自动选择语言。Vercel 的 `middleware.js` 优先读取用户手动切换时保存的 `unfolds-lang` Cookie（有效期一年），然后按 [Vercel 提供的地区代码](https://vercel.com/docs/headers/request-headers#x-vercel-ip-country) 匹配语言。加拿大、瑞士等多语言地区还会参考浏览器的 `Accept-Language`。没有地区信息或没有匹配时进入 `/en/`。不调用定位权限或第三方 IP 服务。
+
+跳转使用不可缓存的 307。带语言的链接始终按原路径显示，不会覆盖已保存的偏好。Vite 的 dev 和 preview 使用相同逻辑，本地可用请求头 `x-vercel-ip-country: JP` 模拟日本访客。仅托管 `dist` 时根页面显示英语，若希望保留自动选择功能，需要在自有服务器上运行等效的根路径路由。
 
 ## 本地使用
 

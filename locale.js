@@ -1,4 +1,5 @@
 import { topics } from "./guide-data.js";
+import { languages } from "./languages.js";
 import { extra, spotText } from "./spots.js";
 import { names } from "./data.js";
 import {
@@ -25,20 +26,7 @@ export const displayNames = [
 ];
 import { places, regions } from "./data.js";
 import { translations } from "./guides.js";
-export const languages = [
-  "en",
-  "zh",
-  "es",
-  "pt-BR",
-  "id",
-  "ar",
-  "fr",
-  "de",
-  "ja",
-  "nl",
-  "it",
-  "ko",
-];
+export { languages };
 export function locale(lang) {
   const j = languages.indexOf(lang),
     t = (s, i) =>
