@@ -35,7 +35,7 @@ export function photo(id, alt = "", priority = false) {
 }
 export const slot = (key) =>
   `<aside class="ad-slot" data-placement="${key}" hidden></aside>`;
-export const brand = '<strong dir="ltr"><i>山</i>China Unfolds</strong>';
+export const brand = '<strong dir="ltr"><img src="/brand-map.svg" alt="" width=32 height=32>China Unfolds</strong>';
 export const alternate = (p, lang) => (lang === "zh" ? p[1] : p[2]);
 export const heading = (name, sub = "") =>
   `<div class="heading"><h1>${name}</h1>${sub ? "<p>" + sub + "</p>" : ""}</div>`;

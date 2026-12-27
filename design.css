@@ -41,11 +41,9 @@ nav a {
   letter-spacing: -0.035em;
   font-size: 23px;
 }
-.brand i {
-  border-radius: 5px;
+.brand img {
   width: 32px;
   height: 32px;
-  font-size: 21px;
 }
 .dark,
 .line,
@@ -336,10 +334,9 @@ footer {
     font-size: 19px;
     gap: 8px;
   }
-  .brand i {
+  .brand img {
     width: 29px;
     height: 29px;
-    font-size: 18px;
   }
   .hero-inner {
     min-height: clamp(510px, 68svh, 660px);
