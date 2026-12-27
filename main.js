@@ -6,7 +6,8 @@ import { initGuide } from "./essentials.js";
 import { photoLabel } from "./photo-view.js";
 import { icon } from "./ui.js";
 import { startCarousel } from "./carousel.js";
-import { inject } from "@vercel/analytics";
+import { initTripFiles } from "./trip-files.js";
+import { inject, track } from "@vercel/analytics";
 import { page, href } from "./pages.js";
 import { languages, locale, themes, pages } from "./locale.js";
 import { languageCookie } from "./languages.js";
@@ -160,6 +161,10 @@ if (id === "home") {
   $("#find input").oninput = filter;
 }
 initGuide(lang, L);
+initTripFiles(lang, id, id === "saved" ? saved : stops, (event) => {
+  if (import.meta.env.PROD && import.meta.env.VITE_VERCEL_ENV === "production")
+    track(event, { lang, page: id });
+});
 initExperience();
 const openShare = initSharing(L, content.name);
 document.addEventListener("click", async (e) => {

@@ -4,6 +4,63 @@ export const guidePaths = [
   "guides",
   ...durations.map((n) => "guides/china-" + n + "-days"),
 ];
+export const cityTrips = [
+  {
+    slug: "beijing",
+    hero: "wall",
+    days: [
+      ["wall-forbidden-city", "wall-jingshan"],
+      ["wall"],
+      ["wall-tiantan", "wall-shichahai"],
+    ],
+  },
+  {
+    slug: "xian",
+    hero: "army",
+    days: [
+      ["army-yongning-gate"],
+      ["army"],
+      [
+        "army-shaanxi-history-museum",
+        "army-dayanta",
+        "army-datang-everbright-city",
+      ],
+    ],
+  },
+  {
+    slug: "chengdu",
+    hero: "panda",
+    days: [
+      ["panda", "panda-renmin-park"],
+      ["panda-wuhou-ci", "panda-jinli"],
+      ["panda-du-fu-caotang", "panda-kuanzhai-xiangzi"],
+    ],
+  },
+  {
+    slug: "shanghai",
+    hero: "bund",
+    days: [
+      ["bund-yu-garden", "bund"],
+      ["bund-shanghai-museum-east", "bund-lujiazui"],
+      ["bund-wukang-road"],
+    ],
+  },
+].map((trip) => ({ ...trip, path: "guides/" + trip.slug + "-3-days" }));
+export const allGuides = [...guidePaths, ...cityTrips.map((t) => t.path)];
+const cityNames = [
+  "3 Days in @",
+  "@三日游",
+  "3 días en @",
+  "3 dias em @",
+  "3 hari di @",
+  "٣ أيام في @",
+  "3 jours à @",
+  "3 Tage in @",
+  "@の3日間",
+  "3 dagen in @",
+  "3 giorni a @",
+  "@ 3일 여행",
+];
 const strings = [
   "China Travel Guides|China in # Days|Day #|Choose a route by how much time you have. Each plan leaves room for transfers and links to the places you can save.|Beijing|Xi’an|Chengdu|Shanghai|Travel day|Keep the afternoon flexible. Check the exact station or airport before booking a timed entrance.|Before you go",
   "中国旅行攻略|中国#日自由行|第#天|按假期长短选择路线。每天都有具体景点，城市之间留出转场时间，喜欢的路线可以整条收藏。|北京|西安|成都|上海|转场日|下午留出机动时间。核对出发和抵达的车站或机场，再预约限时入场的景点。|出发前准备",
@@ -53,15 +110,24 @@ export const plans = [
 export function journey(lang, id) {
   const j = languages.indexOf(lang),
     s = strings[j].split("|"),
-    n = durations[guidePaths.indexOf(id) - 1];
-  const cities = plans.filter(
-    ({ city }) =>
-      city === 0 || city === 3 || (city === 1 && n >= 10) || n === 14,
-  );
+    solo = cityTrips.findIndex((t) => t.path === id),
+    trip = cityTrips[solo],
+    n = trip ? trip.days.length : durations[guidePaths.indexOf(id) - 1];
+  const cities = trip
+    ? [{ city: solo, days: trip.days }]
+    : plans.filter(
+        ({ city }) =>
+          city === 0 || city === 3 || (city === 1 && n >= 10) || n === 14,
+      );
   const route = cities
     .map((c) => s[c.city + 4])
     .join(lang === "ar" ? " ← " : " → ");
-  const name = n ? s[1].replace("#", n) : s[0];
+  const name = trip
+    ? cityNames[j].replace("@", route)
+    : n
+      ? s[1].replace("#", n)
+      : s[0];
+  if (trip) return { s, n, name, route, cities, hero: trip.hero, solo: true };
   const intro = [
     [
       "A week for two cities. Give the Great Wall a full day and keep your last morning in Shanghai close to your hotel if you have an early flight.",

@@ -1,5 +1,6 @@
-﻿import { journey, guidePaths } from "./journeys.js";
-import { all } from "./spots.js";
+﻿import { journey, guidePaths, cityTrips } from "./journeys.js";
+import { translate } from "./travel-text.js";
+import { all, spotText } from "./spots.js";
 import { locale, languages } from "./locale.js";
 import { headings, topics } from "./guide-data.js";
 import { shot } from "./photography.js";
@@ -64,11 +65,28 @@ const advice = {
   ],
 };
 export function renderJourney(lang, id) {
-  const { s, n, name, route, cities, intro, hero } = journey(lang, id);
+  const t = translate(lang);
+  const { s, n, name, route, cities, intro, hero, solo } = journey(lang, id);
   const { title, desc, labels: L } = locale(lang),
     j = languages.indexOf(lang);
   const url = (k) => "/" + lang + "/" + k + "/";
   const place = (k) => all.find((p) => p[0] === k);
+  const cityMenu = cityTrips
+    .filter((c) => c.path !== id)
+    .map((c) => {
+      const g = journey(lang, c.path);
+      return `<a href="${url(c.path)}"><span>${g.name}</span>${icon("next")}</a>`;
+    })
+    .join("");
+  const overview = solo
+    ? cities[0].days
+        .map(
+          (keys, i) =>
+            `<a href="#day-${i + 1}">${s[2].replace("#", i + 1)} · ${title(place(keys[0]))}</a>`,
+        )
+        .join("<br>")
+    : intro;
+  const tools = `<div class="trip-tools"><label>${t("departureDate")}<input type="date" id="trip-start" min="1000-01-01" max="9999-12-15"></label><button class="line" data-calendar disabled>${t("calendar")} · ICS</button><button class="line" data-offline>${t("download")} · TXT</button></div>`;
   const other = guidePaths
     .slice(1)
     .filter((k) => k !== id)
@@ -83,6 +101,32 @@ export function renderJourney(lang, id) {
         `<a href="${url("essentials/" + k)}">${headings[j].split("|")[i]}${icon("next")}</a>`,
     )
     .join("");
+  const localTips = {
+    "wall-tiantan": [
+      "Start at the Temple of Heaven. Rest after lunch and head to Shichahai for an evening walk by the water.",
+      "上午逛天坛，午饭后休息，傍晚到什刹海沿湖散步。",
+    ],
+    "army-yongning-gate": [
+      "Start at the south gate. Walk a short stretch of the wall and come back before dinner. Keep the rest of the day free for arrival.",
+      "从永宁门上城墙，走一小段后原路返回。当天不排其他景点，方便抵达后安顿。",
+    ],
+    "army-shaanxi-history-museum": [
+      "Check museum availability first. If you cannot get a slot, start at the pagoda in the afternoon and stay for the evening lights.",
+      "先确认博物馆预约情况。若约不到，下午从大雁塔出发，傍晚逛大唐不夜城。",
+    ],
+    "panda-du-fu-caotang": [
+      "Spend the morning in the cottage gardens. Leave the alleys for lunch and skip them if you have a train to catch.",
+      "上午慢逛草堂，中午去宽窄巷子吃饭。若要赶车，可省去巷子。",
+    ],
+    "bund-yu-garden": [
+      "Visit the garden first. Leave time for lunch in the old town and walk along the Bund as the lights come on.",
+      "上午逛豫园，午饭留在老城厢，傍晚等灯光亮起再沿外滩散步。",
+    ],
+    "bund-shanghai-museum-east": [
+      "Check that your booking is for the East Museum. Pick one gallery to explore slowly, then head to the river at Lujiazui.",
+      "确认预约的是东馆，挑一个展厅细看，再到陆家嘴江边散步。",
+    ],
+  };
   let day = 0;
   const timeline = cities
     .map(
@@ -90,7 +134,17 @@ export function renderJourney(lang, id) {
         `<section class="journey-city"><h2>${s[4 + city]}</h2><div>${days
           .map((keys, i) => {
             const stops = keys.map(place);
-            return `<section><small>${s[2].replace("#", ++day)}${!i && city ? " · " + s[8] : ""}</small><h3>${stops.map((p) => `<a href="${url(p[0])}">${title(p)}</a>`).join(" · ")}</h3><p>${advice[keys[0]]?.[j] || (!i && city ? s[9] + " " : "") + stops.map(desc).join(" ")}</p></section>`;
+            return `<section id="day-${++day}"><small>${s[2].replace("#", day)}${!solo && !i && city ? " · " + s[8] : ""}<time></time></small><h3>${stops.map((p) => `<a href="${url(p[0])}">${title(p)}</a>`).join(" · ")}</h3><p>${
+              ((solo && localTips[keys[0]]) || advice[keys[0]])?.[j] ||
+              (!solo && !i && city ? s[9] + " " : "") +
+                stops
+                  .map((p) => {
+                    if (!p.parent) return desc(p);
+                    const [, , time, why] = spotText(p, j);
+                    return why + " (" + time + ")";
+                  })
+                  .join(" · ")
+            }</p></section>`;
           })
           .join("")}</div></section>`,
     )
@@ -98,8 +152,9 @@ export function renderJourney(lang, id) {
   const stops = cities.flatMap((c) => c.days.flat()).join(",");
   return `<article class="wrap journal">
  <a class="crumb" href="${n ? url("guides") : "/" + lang + "/#atlas"}">${icon("back")}${n ? s[0] : L[0]}</a>
- <section class="journey-lead"><div><h1>${name}</h1>${n ? `<b>${route}</b>` : ""}<p>${intro}</p><a class="dark" href="${n ? url("trip") + "?stops=" + stops : "#length"}">${n ? L[44] : L[18]}${icon("next")}</a></div>${shot(place(hero), lang, title, true)}</section>
- ${n ? timeline + `<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a>` : ""}
+ <section class="journey-lead"><div><h1>${name}</h1>${n && !solo ? `<b>${route}</b>` : ""}<p>${overview}</p><a class="dark" href="${n ? url("trip") + "?stops=" + stops : "#city-trips"}">${n ? L[44] : L[18]}${icon("next")}</a></div>${shot(place(hero), lang, title, true)}</section>
+ ${n ? tools + timeline + `<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a>` : ""}
+ <section id="city-trips"><h2>${t("cityTrips")}</h2><div class="journey-menu">${cityMenu}</div></section>
  <section id="length"><h2>${L[18]}</h2><div class="journey-options">${other}</div></section>
  <section><h2>${s[10]}</h2><div class="journey-menu">${menu}</div></section></article>`;
 }

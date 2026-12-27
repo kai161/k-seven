@@ -1,5 +1,5 @@
 import { shareDialog } from "./sharing.js";
-import { journey, guidePaths } from "./journeys.js";
+import { journey, allGuides, cityTrips } from "./journeys.js";
 import { renderJourney } from "./journey-page.js";
 import { experience } from "./immersive.js";
 import { topics, headings } from "./guide-data.js";
@@ -37,7 +37,7 @@ export function page(lang, id, list = []) {
   const t = translate(lang);
   const topic = id.split("/")[1];
   const guideTitle = journey(lang, "guides").name;
-  const name = guidePaths.includes(id)
+  const name = allGuides.includes(id)
     ? journey(lang, id).name
     : topic
       ? headings[languages.indexOf(lang)].split("|")[topics.indexOf(topic)]
@@ -65,6 +65,14 @@ export function page(lang, id, list = []) {
     `<section class="route"><div><h2>${L[19 + i]}</h2><ol>${ids.map((n) => "<li>" + link(places[n][0], title(places[n])) + "</li>").join("")}</ol>${routeLink(ids)}</div><figure>${i === 0 ? photo("beijing") : i === 2 ? photo("shanghai") : shot(places[5], lang, title)}</figure></section>`;
   const helper = (q) =>
     `<div class="actions" data-place="${q[0]}">${btn("speak", L[25], "line", "listen")}${btn("copy", L[34], "line", "copy")}<a class="line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q[2] + " " + q[4])}">${icon("pin")}${L[24]}</a></div><output></output>`;
+  const cityTrip = p && cityTrips.find((t) => t.hero === (p.parent || id));
+  const cityLink = cityTrip
+    ? link(
+        cityTrip.path,
+        journey(lang, cityTrip.path).name + icon("next"),
+        "line",
+      )
+    : "";
   let body = "";
   if (id === "home") {
     const slides = ["wall", "bund", "army", "panda"].map((key) =>
@@ -83,20 +91,20 @@ export function page(lang, id, list = []) {
 
 <section class="helper"><div><h2>${title(places[8])}</h2><p>${alternate(places[8], lang)}</p>${helper(places[8])}</div><figure>${photo("bund")}</figure></section>
 <section class="plan">${icon("heart")}<div><h2>${L[40]}</h2><p>${L[27]}</p></div>${link("saved", L[2], "dark")}</section></div>`;
-  } else if (guidePaths.includes(id)) {
+  } else if (allGuides.includes(id)) {
     body = renderJourney(lang, id);
   } else if (id.startsWith("essentials")) {
     body = guide(lang, L, topic);
   } else if (p?.parent) {
     const [, kind, time, why] = spotText(p, languages.indexOf(lang));
-    body = `<article class="wrap detail">${link(p[3], icon("back") + region(p[3]), "crumb")}<section class="feature"><figure>${shot(p, lang, title, true)}</figure><div>${heading(name, alternate(p, lang))}${row(btn("save", L[10], "dark", "heart"), share)}<p>${why}</p><b>${kind} · ${L[48]} · ${time}</b><p>${p.city}</p>${helper(p)}</div></section>${practical(lang, p, L)}${terrain}${moreSpots(p, lang)}</article>`;
+    body = `<article class="wrap detail">${link(p[3], icon("back") + region(p[3]), "crumb")}<section class="feature"><figure>${shot(p, lang, title, true)}</figure><div>${heading(name, alternate(p, lang))}${row(btn("save", L[10], "dark", "heart"), share)}<p>${why}</p><b>${kind} · ${L[48]} · ${time}</b><p>${p.city}</p>${helper(p)}${cityLink}</div></section>${practical(lang, p, L)}${terrain}${moreSpots(p, lang)}</article>`;
   } else if (p) {
     const near = places
       .filter((q) => q !== p && distance(p, q) > 20)
       .sort((a, b) => distance(a, p) - distance(b, p))
       .slice(0, 3);
     body = `<article class="wrap detail">${link(p[3], icon("back") + region(p[3]), "crumb")}
-<section class="feature"><figure>${shot(p, lang, title, true)}${caption(p, lang)}</figure><div>${heading(name, alternate(p, lang))}${row(btn("save", L[10], "dark", "heart"), share)}${visitInfo(lang, id, L)}${helper(p)}</div></section>
+<section class="feature"><figure>${shot(p, lang, title, true)}${caption(p, lang)}</figure><div>${heading(name, alternate(p, lang))}${row(btn("save", L[10], "dark", "heart"), share)}${visitInfo(lang, id, L)}${helper(p)}${cityLink}</div></section>
 ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terrain}${slot("detail")}
 <section class="near"><h2>${t("next")}</h2><p>${L[23]}</p>${near.map((q) => link(q[0], placePreview(q) + title(q) + "<span>" + distance(p, q) + " km</span>" + icon("next"))).join("")}</section><a href="${url("home")}#atlas" class="line">${L[57]}</a></article>`;
   } else if (r) {
@@ -137,6 +145,9 @@ ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terr
       row(heading(name), ps.length ? share : "") +
       (ps.length
         ? (id === "trip" ? btn("import", L[59], "dark", "heart") : "") +
+          '<button class="line" data-offline>' +
+          t("download") +
+          " · TXT</button>" +
           ps
             .map(
               (q, i) =>

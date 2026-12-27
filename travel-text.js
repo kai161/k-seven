@@ -1,5 +1,8 @@
 ﻿import { languages } from "./locale.js";
 const copy = {
+  calendar: "Add to calendar|添加到日历|Añadir al calendario|Adicionar ao calendário|Tambahkan ke kalender|أضف إلى التقويم|Ajouter au calendrier|Zum Kalender hinzufügen|カレンダーに追加|In agenda zetten|Aggiungi al calendario|캘린더에 추가",
+  cityTrips: "City itineraries|城市路线|Itinerarios por ciudad|Roteiros por cidade|Rencana per kota|مسارات المدن|Itinéraires par ville|Städtereisen|都市別の旅程|Stedentrips|Itinerari per città|도시별 일정",
+
   discover:
     "What would you like to discover?|你想发现怎样的中国？|¿Qué te gustaría descubrir?|O que você quer descobrir?|Apa yang ingin Anda jelajahi?|ماذا تود أن تستكشف؟|Que souhaitez-vous découvrir ?|Was möchtest du entdecken?|どんな中国に出会いたい？|Wat wil je ontdekken?|Cosa vuoi scoprire?|어떤 중국을 만나고 싶나요?",
   wildlife:

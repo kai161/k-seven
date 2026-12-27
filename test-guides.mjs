@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { chromium } from "playwright";
 import { serveBuild } from "./static-preview.mjs";
 import { key, changes, notify } from "./indexnow.mjs";
-import { guidePaths, durations } from "./journeys.js";
+import { guidePaths, durations, cityTrips } from "./journeys.js";
 import { languages } from "./languages.js";
 const { pages, origin } = JSON.parse(fs.readFileSync("dist/indexnow.json"));
 assert.equal(fs.readFileSync("dist/" + key + ".txt", "utf8"), key);
@@ -72,6 +72,56 @@ try {
   await p.click("[data-action=import]");
   await p.waitForURL("**/saved/");
   assert.equal(await p.locator(".stop").count(), 21);
+  async function download(selector) {
+    const pending = p.waitForEvent("download");
+    await p.click(selector);
+    return fs.readFileSync(await (await pending).path(), "utf8");
+  }
+  assert.match(await download("[data-offline]"), /什刹海.*武康路/s);
+  for (const lang of languages) {
+    await p.setViewportSize({ width: lang === "en" ? 1280 : 360, height: 820 });
+    for (const trip of cityTrips) {
+      await p.goto(origin + "/" + lang + "/" + trip.path + "/");
+      assert.equal(await p.locator(".journey-city section").count(), 3);
+      assert.equal(
+        await p.locator(".journey-city h3 a").count(),
+        trip.days.flat().length,
+      );
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+        p.url(),
+      );
+    }
+  }
+  await p.goto(origin + "/en/guides/beijing-3-days/");
+  assert.ok(await p.isDisabled("[data-calendar]"));
+  await p.fill("#trip-start", "2028-02-28");
+  await p.reload();
+  assert.deepEqual(
+    await p
+      .locator(".journey-city time")
+      .evaluateAll((nodes) => nodes.map((n) => n.dateTime)),
+    ["2028-02-28", "2028-02-29", "2028-03-01"],
+  );
+  const ics = await download("[data-calendar]");
+  assert.equal(ics.match(/BEGIN:VEVENT/g).length, 3);
+  assert.ok(ics.split("\r\n").every((line) => Buffer.byteLength(line) <= 75));
+  assert.match(ics, /DTEND;VALUE=DATE:20280302/);
+  const txt = await download("[data-offline]");
+  assert.match(txt, /2028-02-29.*Great Wall.*慕田峪长城/s);
+  await p.screenshot({ path: "audit/city-mobile.png" });
+  await p.setViewportSize({ width: 1280, height: 850 });
+  await p.locator(".journey-lead img").evaluate(async (img) => {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    await img.decode();
+  });
+  await p.screenshot({ path: "audit/city-desktop.png" });
+  await p.fill("#trip-start", "");
+  assert.ok(await p.isDisabled("[data-calendar]"));
+  await p.click(".journey-lead a.dark");
+  assert.match(await download("[data-offline]"), /故宫.*慕田峪长城/s);
   assert.deepEqual(errors, []);
   console.log("Guide pages, saved trip and IndexNow mock tests passed");
 } finally {

@@ -109,3 +109,73 @@
     aspect-ratio: 1.8;
   }
 }
+
+.trip-tools {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: clamp(16px, 2vw, 30px);
+  border-radius: var(--radius);
+  background: var(--wash);
+  margin-bottom: 36px;
+}
+.trip-tools label {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+  min-width: min(200px, 100%);
+}
+.trip-tools input,
+.trip-tools button {
+  background: white;
+  color: var(--ink);
+  min-height: 50px;
+}
+.trip-tools input {
+  border: 1px solid var(--edge);
+  border-radius: var(--control);
+  padding: 10px;
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+}
+.trip-tools button:enabled:hover {
+  border-color: var(--ink);
+}
+.trip-tools button:disabled {
+  color: var(--soft);
+  background: transparent;
+  cursor: default;
+}
+.saved [data-offline] {
+  margin-block: 12px;
+}
+.saved .dark + [data-offline] {
+  margin-inline-start: 8px;
+}
+@media (max-width: 600px) {
+  .trip-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .saved .dark + [data-offline] {
+    display: flex;
+    margin-inline-start: 0;
+  }
+}
+
+.journey-city section,
+#city-trips {
+  scroll-margin-top: 100px;
+}
+.journey-lead p a {
+  display: inline-block;
+  padding-block: 5px;
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 4px;
+}
