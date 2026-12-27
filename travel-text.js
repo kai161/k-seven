@@ -1,10 +1,29 @@
 ﻿import { languages } from "./locale.js";
 const copy = {
-  guides: "Guides|旅行攻略|Guías|Guias|Panduan|أدلة السفر|Guides|Reiseführer|旅行ガイド|Reisgidsen|Guide|여행 가이드",
-  planIntro: "Choose a route, set your dates and save a bilingual copy for offline use.|选好路线和出发日期，把每天的安排加入日历，或下载双语清单随身看。|Elige una ruta y las fechas y guarda una copia bilingüe sin conexión.|Escolha o roteiro e as datas e salve uma cópia bilíngue offline.|Pilih rute dan tanggal lalu simpan salinan dwibahasa untuk dibaca luring.|اختر مسارك وتواريخك واحفظ نسخة ثنائية اللغة للاستخدام دون اتصال.|Choisissez un itinéraire et vos dates, puis gardez une copie bilingue hors ligne.|Wähle Route und Reisedatum und speichere eine zweisprachige Kopie für unterwegs.|ルートと出発日を選び、オフラインで使える二言語の旅程を保存できます。|Kies je route en reisdata en bewaar een tweetalige versie voor offline gebruik.|Scegli itinerario e date e salva una copia bilingue da consultare offline.|경로와 날짜를 선택하고 두 언어로 된 일정을 오프라인으로 저장하세요.",
+  nextTask:
+    "Next task|下一项|Siguiente tarea|Próxima tarefa|Tugas berikutnya|المهمة التالية|Tâche suivante|Nächste Aufgabe|次の項目|Volgende taak|Prossima attività|다음 항목",
+  people:
+    "Travelers|同行人数|Viajeros|Viajantes|Wisatawan|المسافرون|Voyageurs|Reisende|人数|Reizigers|Viaggiatori|여행 인원",
+  each: "Per person|每人|Por persona|Por pessoa|Per orang|لكل شخص|Par personne|Pro Person|1人あたり|Per persoon|A persona|1인당",
+  shared:
+    "Shared costs for the whole trip|全程共同支出（全团只计一次）|Gastos comunes de todo el viaje|Despesas comuns da viagem|Biaya bersama seluruh perjalanan|تكاليف مشتركة للرحلة كاملة|Frais communs du séjour|Gemeinsame Kosten der gesamten Reise|全行程の共通費|Gedeelde kosten hele reis|Spese comuni dell’intero viaggio|여행 전체 공동 비용",
+  group:
+    "Group total|全团合计|Total del grupo|Total do grupo|Total grup|إجمالي المجموعة|Total du groupe|Gesamtkosten|全員の合計|Groepstotaal|Totale gruppo|전체 합계",
+  invalid:
+    "Check the highlighted fields.|请检查标出的输入项。|Revisa los campos marcados.|Revise os campos marcados.|Periksa isian yang ditandai.|راجع الحقول المحددة.|Vérifiez les champs signalés.|Markierte Felder prüfen.|入力欄をご確認ください。|Controleer de gemarkeerde velden.|Controlla i campi evidenziati.|표시된 항목을 확인하세요.",
+  showStops:
+    "Show Chinese names|出示中文地名|Mostrar nombres en chino|Mostrar nomes em chinês|Tampilkan nama Mandarin|عرض الأسماء بالصينية|Afficher les noms en chinois|Chinesische Namen zeigen|中国語の地名を表示|Chinese namen tonen|Mostra nomi in cinese|중국어 지명 보기",
+  resume:
+    "Continue planning|继续规划|Seguir planificando|Continuar planejando|Lanjutkan rencana|متابعة التخطيط|Reprendre|Weiterplanen|計画を続ける|Verder plannen|Continua a pianificare|계획 계속하기",
+  guides:
+    "Guides|旅行攻略|Guías|Guias|Panduan|أدلة السفر|Guides|Reiseführer|旅行ガイド|Reisgidsen|Guide|여행 가이드",
+  planIntro:
+    "Choose a route, set your dates and save a bilingual copy for offline use.|选好路线和出发日期，把每天的安排加入日历，或下载双语清单随身看。|Elige una ruta y las fechas y guarda una copia bilingüe sin conexión.|Escolha o roteiro e as datas e salve uma cópia bilíngue offline.|Pilih rute dan tanggal lalu simpan salinan dwibahasa untuk dibaca luring.|اختر مسارك وتواريخك واحفظ نسخة ثنائية اللغة للاستخدام دون اتصال.|Choisissez un itinéraire et vos dates, puis gardez une copie bilingue hors ligne.|Wähle Route und Reisedatum und speichere eine zweisprachige Kopie für unterwegs.|ルートと出発日を選び、オフラインで使える二言語の旅程を保存できます。|Kies je route en reisdata en bewaar een tweetalige versie voor offline gebruik.|Scegli itinerario e date e salva una copia bilingue da consultare offline.|경로와 날짜를 선택하고 두 언어로 된 일정을 오프라인으로 저장하세요.",
 
-  calendar: "Add to calendar|添加到日历|Añadir al calendario|Adicionar ao calendário|Tambahkan ke kalender|أضف إلى التقويم|Ajouter au calendrier|Zum Kalender hinzufügen|カレンダーに追加|In agenda zetten|Aggiungi al calendario|캘린더에 추가",
-  cityTrips: "City itineraries|城市路线|Itinerarios por ciudad|Roteiros por cidade|Rencana per kota|مسارات المدن|Itinéraires par ville|Städtereisen|都市別の旅程|Stedentrips|Itinerari per città|도시별 일정",
+  calendar:
+    "Add to calendar|添加到日历|Añadir al calendario|Adicionar ao calendário|Tambahkan ke kalender|أضف إلى التقويم|Ajouter au calendrier|Zum Kalender hinzufügen|カレンダーに追加|In agenda zetten|Aggiungi al calendario|캘린더에 추가",
+  cityTrips:
+    "City itineraries|城市路线|Itinerarios por ciudad|Roteiros por cidade|Rencana per kota|مسارات المدن|Itinéraires par ville|Städtereisen|都市別の旅程|Stedentrips|Itinerari per città|도시별 일정",
 
   discover:
     "What would you like to discover?|你想发现怎样的中国？|¿Qué te gustaría descubrir?|O que você quer descobrir?|Apa yang ingin Anda jelajahi?|ماذا تود أن تستكشف؟|Que souhaitez-vous découvrir ?|Was möchtest du entdecken?|どんな中国に出会いたい？|Wat wil je ontdekken?|Cosa vuoi scoprire?|어떤 중국을 만나고 싶나요?",
@@ -37,7 +56,8 @@ const copy = {
     "Travel checklist|出发准备清单|Lista de viaje|Lista de viagem|Daftar persiapan|قائمة السفر|Liste de voyage|Reisecheckliste|準備リスト|Reischecklist|Lista di viaggio|여행 체크리스트",
   before:
     "Before booking|预订前|Antes de reservar|Antes de reservar|Sebelum memesan|قبل الحجز|Avant de réserver|Vor der Buchung|予約前|Voor het boeken|Prima di prenotare|예약 전",
-  departureDate: "Departure date|出发日期|Fecha de salida|Data de partida|Tanggal keberangkatan|تاريخ المغادرة|Date de départ|Abreisedatum|出発日|Vertrekdatum|Data di partenza|출발일",
+  departureDate:
+    "Departure date|出发日期|Fecha de salida|Data de partida|Tanggal keberangkatan|تاريخ المغادرة|Date de départ|Abreisedatum|出発日|Vertrekdatum|Data di partenza|출발일",
   depart:
     "Before departure|出发前|Antes de salir|Antes de partir|Sebelum berangkat|قبل المغادرة|Avant le départ|Vor der Abreise|出発前|Voor vertrek|Prima di partire|출발 전",
   arrive:

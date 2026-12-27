@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
+    "typecheck": "tsc --allowJs --checkJs --noEmit --strict --target es2022 --module esnext --skipLibCheck discovery.js && tsc --allowJs --noEmit --target es2022 --module esnext --skipLibCheck budget.js place-search.js preparation.js trip-files.js pocket.js route-library.js",
+    "test:journey": "node test-journey.mjs",
     "indexnow": "node indexnow.mjs",
     "test:guides": "node test-guides.mjs",
     "test": "node test-seo.mjs && node test.mjs",
@@ -24,6 +26,7 @@
     "prettier": "^3.10.3",
     "proj4": "^2.23.0",
     "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
     "vite": "^8.4.6"
   },
   "dependencies": {

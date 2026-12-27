@@ -1,3 +1,5 @@
+import { searchIndex } from "./place-search.js";
+import { normalize } from "./discovery.js";
 import { all, spotText } from "./spots.js";
 import { locale, languages } from "./locale.js";
 import { translate } from "./travel-text.js";
@@ -106,6 +108,7 @@ export function startAtlas(lang, setupMap, mark, observe) {
     timer;
   input.value = params.get("q") || "";
   const season = String(Math.floor(((new Date().getMonth() + 10) % 12) / 3));
+  const index = searchIndex(lang);
   const items = all.map((p, i) => {
     const root = p.parent ? all.find((q) => q[0] === p.parent) : p;
     const summary = visitInfo(lang, root[0], L, true);
@@ -120,8 +123,7 @@ export function startAtlas(lang, setupMap, mark, observe) {
     if (/秋沙鸭/.test(p[2])) keys.unshift("wildlife");
     if (/沙坡尾|白沙古镇|双林寺|甘棠湖|黑龙潭/.test(p[2])) keys.unshift("gems");
     const name = title(p),
-      place = region(p[3]),
-      city = p.city || all.find((q) => q.parent === p[0])?.city || "";
+      place = region(p[3]);
     return {
       p,
       i,
@@ -133,10 +135,7 @@ export function startAtlas(lang, setupMap, mark, observe) {
       time: p.parent
         ? spotText(p, languages.indexOf(lang))[2]
         : summary.duration,
-      search: [...p.slice(1, 5), city, name, place]
-        .join(" ")
-        .toLowerCase()
-        .replace(/['’]/g, ""),
+      search: index.matches[i],
       rank: popular.includes(i) ? popular.indexOf(i) : 100 + i,
     };
   });
@@ -277,12 +276,12 @@ export function startAtlas(lang, setupMap, mark, observe) {
   }
   function render(change = false) {
     close();
-    const query = input.value.trim().toLowerCase().replace(/['’]/g, "");
+    const query = normalize(input.value);
     const score = (item) => item.keys.filter((k) => selected.has(k)).length;
     shown = items
       .filter(
         (o) =>
-          o.search.includes(query) &&
+          o.search(query) &&
           (!selected.size || score(o)) &&
           (!preset ||
             {
@@ -304,6 +303,11 @@ export function startAtlas(lang, setupMap, mark, observe) {
       ? L[47] + " · " + shown.length
       : L[26];
     renderList();
+    if (!shown.length)
+      index.recover(list, input, query, () => {
+        selected.clear();
+        preset = "";
+      });
     if ($("#find input").value !== input.value) {
       $("#find input").value = input.value;
       $("#find input").dispatchEvent(new Event("input"));

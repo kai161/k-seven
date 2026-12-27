@@ -1,3 +1,6 @@
+import { phases } from "./preparation.js";
+import { budget, initBudget } from "./budget.js";
+import { phrasePack } from "./pocket.js";
 import {
   topics,
   headings,
@@ -61,14 +64,10 @@ export function guide(lang, L, topic) {
     steps = tasks[j].split("|"),
     n = topics.indexOf(topic),
     url = (i) => "/" + lang + "/essentials/" + topics[i] + "/";
-  const checklist = `<section class="checklist"><div class="match"><h2>${t("check")}</h2><button data-reset>${t("clear")}</button></div><progress max="12" value="0"></progress><output aria-live="polite"></output>${[
-    [0, 10, 6],
-    [1, 2, 3, 4, 7, 9, 11],
-    [5, 8],
-  ]
+  const checklist = `<section class="checklist" id="checklist"><div class="match"><h2>${t("check")}</h2><button data-reset>${t("clear")}</button></div><progress aria-label="${t("check")}" max="${topics.length}" value="0"></progress><output data-prep-count aria-live="polite"></output>${phases
     .map(
       (group, k) =>
-        `<h3>${t(["before", "depart", "arrive"][k])}</h3>${group.map((i) => `<label><input type="checkbox" value="${topics[i]}">${steps[i]}</label>`).join("")}`,
+        `<h3>${t(["before", "depart", "arrive"][k])}</h3>${group.map((i) => `<div class="task-row"><label><input data-task type="checkbox" value="${topics[i]}">${steps[i]}</label><a href="${url(i)}">${names[i]} ${icon("next")}</a></div>`).join("")}`,
     )
     .join("")}</section>`;
   const menu = `<div class="chapters">${names.map((v, i) => `<a href="${url(i)}" ${i === n ? 'aria-current="page"' : ""}><span>${v}</span>${icon("next")}</a>`).join("")}</div>`;
@@ -76,8 +75,7 @@ export function guide(lang, L, topic) {
   const tool = (i) => {
     if (i === 0)
       return `<div class="fields"><label>${t("country")}<select id="nation"></select></label><label>${vf[0]}<select id="passType"><option>${vf[1]}</option><option>${vf[2]}</option></select></label><label>${vf[3]}<select id="purpose"><option>${vf[4]}</option><option>${vf[5]}</option><option>${vf[2]}</option></select></label><label>${t("departureDate")}<input type="date"></label><label>${t("days")}<input type="number" min="1" value="7"></label></div><output id="visa"></output><p>${vf[6]}</p>`;
-    if (i === 10)
-      return `<div class="fields"><label>${t("budget")} · CNY<input type="number" min="0" id="daily" placeholder="0"></label><label>${t("days")}<input id="days" type="number" min="1" value="7"></label><label>${names[4]} · CNY<input id="rail" type="number" min="0" placeholder="0"></label><label>1 CNY → <select id="currency">${["USD", "EUR", "JPY", "GBP", "KRW", "AUD", "BRL", "IDR", "CAD", "SGD"].map((c) => "<option>" + c + "</option>").join("")}</select></label><label>1 CNY ≈ <input id="rate" type="number" min="0" step="any" placeholder="—"></label></div><output id="total"></output>`;
+    if (i === 10) return budget(t, names);
     if (i === 3)
       return [
         ["Alipay · 支付宝", 1],
@@ -97,6 +95,8 @@ export function guide(lang, L, topic) {
             "</a>",
         )
         .join("");
+    if (i === 9)
+      return `<button class="dark" data-pack>${t("download")} · ${phrases.length} · HTML</button>`;
     if (i === 11) {
       const [area, calls] = emergency.split("|")[j].split(" · ");
       return `<div class="calls"><b>${area}</b>${calls
@@ -134,7 +134,7 @@ export function guide(lang, L, topic) {
     [],
     [8, 9],
   ];
-  return `<article class="wrap essentials"><a class="crumb" href="/${lang}/${n < 0 ? "#atlas" : "essentials/"}">${icon("back")}${n < 0 ? L[0] : t("essentials")}</a><h1>${n < 0 ? t("essentials") : names[n]}</h1>${n < 0 ? `<div class="guide-layout"><div><img src="/photos/places/bund-760.webp" alt="">${menu}</div>${checklist}</div>` : `<div class="guide-layout"><section class="reading"><h3>${steps[n]}</h3><p>${j < 2 ? notes[n][j] : shortNotes[j - 2].split("|")[n]}</p>${tool(n)}${cards[n].map((k) => phrase(lang, L, phrases[k])).join("")}${sources(t, links[n])}<a class="dark" href="/${lang}/essentials/">${t("check")}</a></section>${menu}</div>`}</article>${dialog(L)}`;
+  return `<article class="wrap essentials"><a class="crumb" href="/${lang}/${n < 0 ? "#atlas" : "essentials/"}">${icon("back")}${n < 0 ? L[0] : t("essentials")}</a><h1>${n < 0 ? t("essentials") : names[n]}</h1>${n < 0 ? `<div class="guide-layout"><div><img src="/photos/places/bund-760.webp" alt="">${menu}</div>${checklist}</div>` : `<div class="guide-layout"><section class="reading"><h3>${steps[n]}</h3><p>${j < 2 ? notes[n][j] : shortNotes[j - 2].split("|")[n]}</p>${tool(n)}${cards[n].map((k) => phrase(lang, L, phrases[k])).join("")}${sources(t, links[n])}<section class="task-footer"><label><input data-task type="checkbox" value="${topic}">${steps[n]}</label><a class="line" href="/${lang}/essentials/#checklist">${t("check")} <output data-prep-count aria-live="polite"></output></a><a data-next-task hidden></a></section></section>${menu}</div>`}</article>${dialog(L)}`;
 }
 export function practical(lang, p, L) {
   const t = translate(lang),
@@ -168,42 +168,8 @@ export function initGuide(lang, L) {
   const $ = (s) => document.querySelector(s),
     large = $("#largeText");
   if (!large) return;
+  if ($("[data-pack]")) $("[data-pack]").onclick = () => phrasePack(lang);
   large.querySelector("button").onclick = () => large.close();
-  const boxes = [...document.querySelectorAll(".checklist input")];
-  if (boxes.length) {
-    const update = () => {
-      const n = boxes.filter((b) => b.checked).length;
-      $("progress").value = n;
-      $(".checklist output").textContent =
-        n +
-        " / " +
-        boxes.length +
-        " · " +
-        Math.round((n / boxes.length) * 100) +
-        "%";
-    };
-    const save = () => {
-      update();
-      try {
-        localStorage.setItem(
-          "cu-prep",
-          JSON.stringify(boxes.filter((b) => b.checked).map((b) => b.value)),
-        );
-      } catch {
-        $(".checklist output").textContent = L[64];
-      }
-    };
-    try {
-      const done = JSON.parse(localStorage.getItem("cu-prep") || "[]");
-      boxes.forEach((b) => (b.checked = done.includes(b.value)));
-    } catch {}
-    update();
-    $(".checklist").onchange = save;
-    $("[data-reset]").onclick = () => {
-      boxes.forEach((b) => (b.checked = false));
-      save();
-    };
-  }
   if ($("#nation")) {
     const dn = new Intl.DisplayNames([lang], { type: "region" });
     const regions =
@@ -236,26 +202,7 @@ export function initGuide(lang, L) {
     $(".fields").oninput = refresh;
     refresh();
   }
-  if ($("#daily"))
-    $(".fields").oninput = (e) => {
-      if (e.target.id === "currency") $("#rate").value = "";
-      const sum =
-        Math.max(0, $("#daily").value) *
-          Math.max(1, Math.floor($("#days").value)) +
-        Math.max(0, $("#rail").value);
-      const money = (value, currency) =>
-        new Intl.NumberFormat(lang, {
-          style: "currency",
-          currency,
-          currencyDisplay: "code",
-        }).format(value);
-      $("#total").textContent =
-        "CNY " +
-        Number(sum.toFixed(2)) +
-        ($("#rate").value > 0
-          ? " ≈ " + money(sum * $("#rate").value, $("#currency").value)
-          : "");
-    };
+  if ($("#daily")) initBudget(lang);
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("button"),
       el = b?.closest(".phrase,.calls");

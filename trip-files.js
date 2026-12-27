@@ -1,17 +1,11 @@
+// @ts-check
+import { remember } from "./route-library.js";
 import { dayTip, previewTrip } from "./journey-page.js";
 import { journey } from "./journeys.js";
 import { locale } from "./locale.js";
 import { all } from "./spots.js";
 
-function download(filename, type, text) {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(
-    new Blob([text], { type: type + ";charset=utf-8" }),
-  );
-  link.download = filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-}
+import { attachPocket, download } from "./pocket.js";
 
 // RFC 5545 counts octets, including the space on continuation lines.
 function fold(line) {
@@ -57,13 +51,17 @@ function calendar(id, days, dates) {
 }
 
 export function initTripFiles(lang, id, keys, record) {
-  const picker = document.querySelector("#plan-route");
+  const picker = /** @type {HTMLSelectElement} */ (
+    document.querySelector("#plan-route")
+  );
   if (!picker) return bindFiles(lang, id, keys, record);
   const url = new URL(location.href);
   const selected = url.searchParams.get("route");
   if ([...picker.options].some((option) => option.value === selected))
     picker.value = selected;
-  const input = document.querySelector("#trip-start");
+  const input = /** @type {HTMLInputElement} */ (
+    document.querySelector("#trip-start")
+  );
   function show(changed) {
     const route = picker.value;
     const date = input.value;
@@ -86,9 +84,13 @@ export function initTripFiles(lang, id, keys, record) {
   show(false);
 }
 function bindFiles(lang, id, keys, record) {
-  const offline = document.querySelector("[data-offline]");
+  const offline = /** @type {HTMLButtonElement} */ (
+    document.querySelector("[data-offline]")
+  );
   if (!offline) return;
-  const input = document.querySelector("#trip-start");
+  const input = /** @type {HTMLInputElement} */ (
+    document.querySelector("#trip-start")
+  );
   const { title } = locale(lang);
   const places = new Map(all.map((p) => [p[0], p]));
   const days = [];
@@ -110,7 +112,7 @@ function bindFiles(lang, id, keys, record) {
             "）",
         )
         .join("\n\n") + (tip ? "\n\n" + tip : "");
-    days.push({ label, names, notes });
+    days.push({ label, names, notes, ps });
   }
   let dates = [];
   if (input) {
@@ -122,13 +124,17 @@ function bindFiles(lang, id, keys, record) {
       for (const [i, stops] of schedule.entries()) {
         const row = rows[days.length];
         addDay(
-          s[4 + city] + " · " + row.querySelector("small").firstChild.data,
+          s[4 + city] +
+            " · " +
+            row.querySelector("small").firstChild.textContent,
           stops,
           dayTip(lang, solo, !i && city, stops),
         );
       }
     }
-    const button = document.querySelector("[data-calendar]");
+    const button = /** @type {HTMLButtonElement} */ (
+      document.querySelector("[data-calendar]")
+    );
     const format = new Intl.DateTimeFormat(lang, {
       weekday: "short",
       month: "short",
@@ -167,6 +173,7 @@ function bindFiles(lang, id, keys, record) {
     } catch {}
     update();
     input.oninput = () => {
+      remember(id);
       update();
       try {
         sessionStorage.setItem(storageKey, dates[0] || "");
@@ -181,6 +188,7 @@ function bindFiles(lang, id, keys, record) {
       record("calendar_export", id);
     };
   } else addDay("", keys);
+  attachPocket(lang, offline, days, () => dates, record, id);
   offline.onclick = () => {
     const lines = days.map(({ label, notes }, i) =>
       [label, dates[i], notes].filter(Boolean).join("\n"),

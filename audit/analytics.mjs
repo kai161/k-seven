@@ -7,6 +7,7 @@ const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const env of ["production", "preview", ""]) {
     process.env.VITE_VERCEL_ENV = env;
+    process.env.VITE_GROWTH_EVENTS = "true";
     const result = await build({
       logLevel: "silent",
       build: { write: false, copyPublicDir: false },
@@ -66,6 +67,22 @@ try {
       }
       assert.equal(loads, env === "production" ? 1 : 0);
     }
+    await page.goto(
+      "http://127.0.0.1:4173/en/essentials/budget/?route=private-input",
+    );
+    await page.fill("#daily", "12345.67");
+    await page.focus("#days");
+    const events = await page.evaluate(() =>
+      (window.vaq || [])
+        .filter(([type]) => type === "event")
+        .map(([, event]) => [event.name, event.data]),
+    );
+    assert.deepEqual(
+      events,
+      env === "production"
+        ? [["budget_calculated", { lang: "en", page: "essentials/budget" }]]
+        : [],
+    );
     assert.deepEqual(errors, []);
     console.log(env || "local", "passed");
     await page.close();

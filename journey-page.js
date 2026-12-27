@@ -107,8 +107,11 @@ export function dayTip(lang, solo, transfer, keys) {
         .join(" · ")
   );
 }
-function tripTools(t) {
-  return `<div class="trip-tools"><label>${t("departureDate")}<input type="date" id="trip-start" min="1000-01-01" max="9999-12-15"></label><output class="trip-range" aria-live="polite"></output><button class="line" data-calendar title="${t("calendar")} · ICS" disabled>${icon("calendar")}${t("calendar")}</button><button class="line" data-offline title="${t("download")} · TXT">${icon("download")}${t("download")}</button></div>`;
+function tripTools(t, lang) {
+  return `<div class="trip-tools"><label>${t("departureDate")}<input type="date" id="trip-start" min="1000-01-01" max="9999-12-15"></label><output class="trip-range" aria-live="polite"></output><button class="line" data-calendar title="${t("calendar")} · ICS" disabled>${icon("calendar")}${t("calendar")}</button><button class="line" data-offline title="${t("download")} · TXT">${icon("download")}${t("download")}</button><button class="line" data-guide-save hidden></button><a class="prep-link" href="/${lang}/essentials/#checklist">${t("check")} <span data-prep-count></span>${icon("next")}</a></div>`;
+}
+function budgetLink(lang, id) {
+  return `<a class="budget-link" href="/${lang}/essentials/budget/?route=${id}">${headings[languages.indexOf(lang)].split("|")[10]} ${icon("next")}</a>`;
 }
 export function previewTrip(lang, id) {
   const { s, cities, hero, name, route, solo } = journey(lang, id);
@@ -121,13 +124,13 @@ export function previewTrip(lang, id) {
       return `<li><small>${label}<time></time></small><a href="/${lang}/${id}/#day-${day}">${solo ? "" : s[4 + city] + " · "}${keys.map((key) => title(place(key))).join(" · ")}</a></li>`;
     }),
   );
-  return `<div class="plan-photo">${shot(place(hero), lang, title, true)}<strong>${solo ? name : route}</strong></div><ol>${rows.join("")}</ol><a class="full-plan" href="/${lang}/${id}/">${L[44]}${icon("next")}</a>`;
+  return `<div class="plan-photo">${shot(place(hero), lang, title, true)}<strong>${solo ? name : route}</strong></div><ol>${rows.join("")}</ol><a class="full-plan" href="/${lang}/${id}/">${L[44]}${icon("next")}</a>${budgetLink(lang, id)}`;
 }
 export function planner(lang) {
   const t = translate(lang),
     { labels: L } = locale(lang);
   const options = [...cityTrips.map((c) => c.path), ...guidePaths.slice(1)];
-  return `<section class="planner"><div class="plan-form"><h2>${L[40]}</h2><p>${t("planIntro")}</p><label>${L[18]}<select id="plan-route">${options.map((id) => `<option value="${id}">${journey(lang, id).name}</option>`).join("")}</select></label>${tripTools(t)}</div><div class="plan-preview" aria-live="polite">${previewTrip(lang, options[0])}</div></section>`;
+  return `<section class="planner"><div class="plan-form"><h2>${L[40]}</h2><p>${t("planIntro")}</p><label>${L[18]}<select id="plan-route">${options.map((id) => `<option value="${id}">${journey(lang, id).name}</option>`).join("")}</select></label>${tripTools(t, lang)}</div><div class="plan-preview" aria-live="polite">${previewTrip(lang, options[0])}</div></section>`;
 }
 export function renderJourney(lang, id) {
   const t = translate(lang);
@@ -162,7 +165,7 @@ export function renderJourney(lang, id) {
   const menu = topics
     .map(
       (k, i) =>
-        `<a href="${url("essentials/" + k)}">${headings[j].split("|")[i]}${icon("next")}</a>`,
+        `<a href="${url("essentials/" + k)}${n && i === 10 ? "?route=" + id : ""}">${headings[j].split("|")[i]}${icon("next")}</a>`,
     )
     .join("");
   let day = 0;
@@ -185,7 +188,7 @@ export function renderJourney(lang, id) {
   const stops = cities.flatMap((c) => c.days.flat()).join(",");
   return `<article class="wrap journal">
  <a class="crumb" href="${n ? url("guides") : "/" + lang + "/#atlas"}">${icon("back")}${n ? s[0] : L[0]}</a>
- ${n ? `<section class="journey-lead"><div><h1>${name}</h1>${!solo ? `<b>${route}</b>` : ""}<p>${overview}</p>${tripTools(t)}<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a></div>${shot(place(hero), lang, title, true)}</section>` : `<h1>${name}</h1>${planner(lang)}`}
+ ${n ? `<section class="journey-lead"><div><h1>${name}</h1>${!solo ? `<b>${route}</b>` : ""}<p>${overview}</p>${tripTools(t, lang)}${budgetLink(lang, id)}<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a></div>${shot(place(hero), lang, title, true)}</section>` : `<h1>${name}</h1>${planner(lang)}`}
  ${n ? timeline + `<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a>` : ""}
  <section id="city-trips"><h2>${t("cityTrips")}</h2><div class="journey-menu">${cityMenu}</div></section>
  <section id="length"><h2>${L[18]}</h2><div class="journey-options">${other}</div></section>

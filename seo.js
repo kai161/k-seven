@@ -1,3 +1,4 @@
+import { aliases } from "./discovery.js";
 import { all, placesInRegion, spotText } from "./spots.js";
 import { regions } from "./data.js";
 import { languages, locale } from "./locale.js";
@@ -200,9 +201,13 @@ export function pageMetadata(lang, id, name, origin, indexable) {
     if (guide.n) trail.push(["guides", guide.s[0]]);
   }
   if (id !== "home") trail.push([id, name]);
+  const preferred =
+    lang === "en" && place?.parent && aliases[id]
+      ? aliases[id][0] + " (" + name + ")"
+      : name;
   const pageTitle =
-    (searchTitles[id]?.[j] || (indexable ? name + " · " + context : name)) +
-    " | China Unfolds";
+    (searchTitles[id]?.[j] ||
+      (indexable ? preferred + " · " + context : name)) + " | China Unfolds";
   const tags = [
     `<title>${escapeHTML(pageTitle)}</title>`,
     `<meta name="description" content="${escapeHTML(description)}">`,

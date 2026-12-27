@@ -1,3 +1,4 @@
+import { aliases } from "./discovery.js";
 import { shareDialog } from "./sharing.js";
 import { journey, allGuides, cityTrips } from "./journeys.js";
 import { renderJourney, planner } from "./journey-page.js";
@@ -66,6 +67,10 @@ export function page(lang, id, list = []) {
     `<section class="route"><div><h2>${L[19 + i]}</h2><ol>${ids.map((n) => "<li>" + link(places[n][0], title(places[n])) + "</li>").join("")}</ol>${routeLink(ids)}</div><figure>${i === 0 ? photo("beijing") : i === 2 ? photo("shanghai") : shot(places[5], lang, title)}</figure></section>`;
   const helper = (q) =>
     `<div class="actions" data-place="${q[0]}">${btn("speak", L[25], "line", "listen")}${btn("copy", L[34], "line", "copy")}<a class="line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q[2] + " " + q[4])}">${icon("pin")}${L[24]}</a></div><output></output>`;
+  const alias =
+    lang === "en" && aliases[id]
+      ? "<p class=alias>" + aliases[id][0] + "</p>"
+      : "";
   const cityTrip = p && cityTrips.find((t) => t.hero === (p.parent || id));
   const cityLink = cityTrip
     ? link(
@@ -107,7 +112,7 @@ export function page(lang, id, list = []) {
     const view = (key, n, glyph) =>
       `<button data-view="${key}" aria-label="${L[n]}" title="${L[n]}">${glyph ? icon(glyph) : L[n]}</button>`;
     body = `${cover(slides, languages.indexOf(lang), L, title, region, url)}
-<div class="wrap flow">
+<div class="wrap flow"><div class="resume" hidden></div>
 ${featuredTrips()}
 <section id="atlas" tabindex="-1">${atlasHead(lang, L)}<div class="map-panel"><div class="tools">${view("out", 32, "minus") + view("in", 31, "plus") + view("reset", 28) + view("tilt", 45, "tilt")}<button data-full aria-pressed="false" aria-label="${["Fullscreen", "全屏", "Pantalla completa", "Tela cheia", "Layar penuh", "ملء الشاشة", "Plein écran", "Vollbild", "全画面", "Volledig scherm", "Schermo intero", "전체 화면"][languages.indexOf(lang)]}">${icon("full")}</button></div>${mapMarkup(L, region, url)}<div class="islands">${view("east", 29) + view("south", 30)}</div><div class="credit">GS(2019)1818 · <a href="/china.jpg" target="_blank">${L[33]}</a></div></div></section>
 <section class="prepare"><h2>${link("guides", guideTitle + icon("next"))}</h2>${link("essentials", t("check") + icon("next"), "dark")}</section>${slot("after-map")}
@@ -124,14 +129,14 @@ ${featuredTrips()}
     body = guide(lang, L, topic);
   } else if (p?.parent) {
     const [, kind, time, why] = spotText(p, languages.indexOf(lang));
-    body = `<article class="wrap detail">${link(p[3], icon("back") + region(p[3]), "crumb")}<section class="feature"><figure>${shot(p, lang, title, true)}</figure><div>${heading(name, alternate(p, lang))}${row(btn("save", L[10], "dark", "heart"), share)}<p>${why}</p><b>${kind} · ${L[48]} · ${time}</b><p>${p.city}</p>${helper(p)}${cityLink}</div></section>${practical(lang, p, L)}${terrain}${moreSpots(p, lang)}</article>`;
+    body = `<article class="wrap detail">${link(p[3], icon("back") + region(p[3]), "crumb")}<section class="feature"><figure>${shot(p, lang, title, true)}</figure><div>${heading(name, alternate(p, lang))}${alias}${row(btn("save", L[10], "dark", "heart"), share)}<p>${why}</p><b>${kind} · ${L[48]} · ${time}</b><p>${p.city}</p>${helper(p)}${cityLink}</div></section>${practical(lang, p, L)}${terrain}${moreSpots(p, lang)}</article>`;
   } else if (p) {
     const near = places
       .filter((q) => q !== p && distance(p, q) > 20)
       .sort((a, b) => distance(a, p) - distance(b, p))
       .slice(0, 3);
     body = `<article class="wrap detail">${link(p[3], icon("back") + region(p[3]), "crumb")}
-<section class="feature"><figure>${shot(p, lang, title, true)}${caption(p, lang)}</figure><div>${heading(name, alternate(p, lang))}${row(btn("save", L[10], "dark", "heart"), share)}${visitInfo(lang, id, L)}${helper(p)}${cityLink}</div></section>
+<section class="feature"><figure>${shot(p, lang, title, true)}${caption(p, lang)}</figure><div>${heading(name, alternate(p, lang))}${alias}${row(btn("save", L[10], "dark", "heart"), share)}${visitInfo(lang, id, L)}${helper(p)}${cityLink}</div></section>
 ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terrain}${slot("detail")}
 <section class="near"><h2>${t("next")}</h2><p>${L[23]}</p>${near.map((q) => link(q[0], placePreview(q) + title(q) + "<span>" + distance(p, q) + " km</span>" + icon("next"))).join("")}</section><a href="${url("home")}#atlas" class="line">${L[57]}</a></article>`;
   } else if (r) {
@@ -183,6 +188,9 @@ ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terr
     body =
       '<article class="wrap saved">' +
       row(heading(name), ps.length ? share : "") +
+      (id === "saved"
+        ? '<section class="route-library" hidden></section>'
+        : "") +
       (ps.length
         ? (id === "trip" ? btn("import", L[59], "dark", "heart") : "") +
           '<button class="line" data-offline>' +

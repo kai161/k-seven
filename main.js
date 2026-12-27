@@ -1,3 +1,7 @@
+import { initPreparation } from "./preparation.js";
+import { initLibrary } from "./route-library.js";
+import { searchIndex } from "./place-search.js";
+import { normalize } from "./discovery.js";
 import { initSharing } from "./sharing.js";
 import { initExperience } from "./immersive.js";
 import "./immersive.css";
@@ -115,7 +119,7 @@ let timeout;
 let theme = 14,
   expanded = false;
 function filter() {
-  const q = $("#find input").value.trim().toLowerCase();
+  const q = normalize($("#find input").value);
   let count = 0;
   document.querySelectorAll(".grid a").forEach((a) => {
     const i = places.findIndex((q) => q[0] === a.parentElement.dataset.slug);
@@ -124,19 +128,15 @@ function filter() {
         (places[i].parent
           ? [16, 17, 15, 17, 16, 15][places[i].k]
           : themes[i]) === theme) &&
-      [
-        ...places[i].slice(1, 5),
-        places[i].city,
-        title(places[i]),
-        region(places[i][3]),
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(q);
+      searchIndex(lang).matches[i](q);
     a.parentElement.hidden =
       !ok || (!expanded && !q && theme === 14 && count >= 8);
     if (ok) count++;
   });
+  if (!count)
+    searchIndex(lang).recover($("#empty"), $("#find input"), q, () =>
+      $(".filters button").click(),
+    );
   $("#empty").hidden = count > 0;
   $("#expand").hidden = !!q || theme !== 14;
 }
@@ -161,10 +161,61 @@ if (id === "home") {
   $("#find input").oninput = filter;
 }
 initGuide(lang, L);
-initTripFiles(lang, id, id === "saved" ? saved : stops, (event, route) => {
-  if (import.meta.env.PROD && import.meta.env.VITE_VERCEL_ENV === "production")
-    track(event, { lang, page: id, route });
-});
+// Additional events are opt-in. Never include form values, queries or personal stops.
+const growth =
+  import.meta.env.PROD &&
+  import.meta.env.VITE_VERCEL_ENV === "production" &&
+  import.meta.env.VITE_GROWTH_EVENTS === "true";
+function record(event, route) {
+  if (!import.meta.env.PROD || import.meta.env.VITE_VERCEL_ENV !== "production")
+    return;
+  if (
+    !growth &&
+    !["calendar_export", "offline_export", "route_selected"].includes(event)
+  )
+    return;
+  track(event, { lang, page: id, ...(route ? { route } : {}) });
+}
+if (growth) {
+  const actions = [
+    [".retry-search", "search_retry"],
+    [".route-library a", "saved_guide_open"],
+    [".saved .resume a", "shared_guide_open"],
+    [".flow .resume a", "resume_open"],
+    ["[data-guide-save][aria-pressed=false]", "guide_save_click"],
+    ["[data-pack]", "phrase_export"],
+    [".budget-link", "budget_open"],
+    ["#save-budget", "budget_export"],
+    [".task-row a", "task_open"],
+    ["[data-next-task]", "next_task"],
+    [".prep-link", "prep_open"],
+  ];
+  document.addEventListener(
+    "click",
+    (event) => {
+      const match = actions.find(([selector]) =>
+        event.target.closest(selector),
+      );
+      if (match) record(match[1]);
+    },
+    true,
+  );
+  let calculated = false;
+  document.addEventListener("change", (event) => {
+    if (event.target.matches("[data-task]:checked")) record("task_checked");
+    if (
+      !calculated &&
+      event.target.closest(".budget") &&
+      !$("#save-budget").disabled
+    ) {
+      calculated = true;
+      record("budget_calculated");
+    }
+  });
+}
+initTripFiles(lang, id, id === "saved" ? saved : stops, record);
+initLibrary(lang, id, stops);
+initPreparation(lang, L);
 initExperience();
 const openShare = initSharing(L, content.name);
 document.addEventListener("click", async (e) => {

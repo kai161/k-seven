@@ -90,7 +90,7 @@ npm run preview
 
 ## Vercel Web Analytics
 
-通过官方 @vercel/analytics 接入标准页面浏览统计。生产构建读取 Vercel 为 Vite 自动提供的 VITE_VERCEL_ENV，值为 production 时注入一次脚本。本地开发、普通本地构建和预览部署默认不采集。beforeSend 仅保留页面来源和路径，移除搜索、行程、片段等 URL 参数。没有添加自定义收费事件。
+通过官方 @vercel/analytics 接入标准页面浏览统计。生产构建读取 Vercel 为 Vite 自动提供的 VITE_VERCEL_ENV，值为 production 时注入一次脚本。本地开发、普通本地构建和预览部署默认不采集。beforeSend 仅保留页面来源和路径，移除搜索、行程、片段等 URL 参数。已有路线选择与导出事件。其他行为事件默认关闭，权限、配额与字段详见 [增长指标](docs/GROWTH.md)。
 
 在 Vercel 对应项目的 Analytics 中启用 Web Analytics，然后发布生产版本。保留框架系统环境变量自动暴露设置。上线后在浏览器网络面板验证 /_vercel/insights/script.js 加载和页面访问请求，再到项目 Analytics 确认数据。[官方启用说明](https://vercel.com/docs/analytics/quickstart) · [Vite 环境变量](https://vercel.com/docs/environment-variables/framework-environment-variables)
 
@@ -106,7 +106,14 @@ npm run preview
 ## 旅行攻略与 IndexNow
 
 - /en/guides/ 与 /zh/guides/ 是攻略中心。journeys.js 维护 12 种语言的标题和每日景点顺序，journey-page.js 维护页面及中英文逐日建议。其他语言使用已有的本地化景点简介。打开行程后可保存沿途景点，收藏列表只保存顺序。
-- 构建后执行 npm run test:guides 测试 48 个页面、保存路线以及模拟的 IndexNow 请求。npm run indexnow 只预览变化，不向外部服务发送请求。
+- 构建后执行 npm run test:guides 测试多语言攻略页、保存路线以及模拟的 IndexNow 请求。npm run indexnow 只预览变化，不向外部服务发送请求。
 - 推送 main 后，GitHub Actions 的 Notify IndexNow 会等待 https://china.freetools.best/indexnow.json 中的版本与本次提交一致，再读取公开的密钥文件。要使用版本核对，请让 Vercel 暴露 VERCEL_GIT_COMMIT_SHA。等待约五分钟仍未上线时停止发送。每日 UTC 04:23 及手动触发会核对当前线上版本，不取预览部署。
 - 初次运行或 Actions 缓存被清理后，会提交全部公开页面。此后按正文与元数据摘要对比，通知新增、修改和删除的网址。仅 HTTP 200 或 202 后更新状态。纯 CSS、脚本或同地址图片替换不会触发变更。密钥文件用于证明域名控制权，按协议公开。域名迁移时同时更新 build.mjs、indexnow.mjs 和 SEO 测试。
 - 在 GitHub 的 Actions 查看运行日志。首次发布无需在 Vercel 手动填密钥。IndexNow 接受请求不保证收录，Google 仍通过站点地图和站内链接发现页面。
+
+
+## 产品与验收
+
+[产品](docs/PRODUCT.md) · [路线图](docs/ROADMAP.md) · [需求池](docs/BACKLOG.md) · [迭代](docs/ITERATIONS.md) · [增长](docs/GROWTH.md)
+
+构建后另运行 npm run typecheck、npm run test:journey、node test-growth.mjs、npm run test:travel、npm run test:guides 与 node audit/analytics.mjs。
