@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { languages, pages } from "./locale.js";
+import { languages, pages, locale } from "./locale.js";
+import { regions } from "./data.js";
+import { all } from "./spots.js";
 import { href } from "./pages.js";
 
 const read = (path) => readFileSync("dist/" + path, "utf8");
@@ -22,6 +24,29 @@ if (token)
     ),
   );
 for (const lang of languages) {
+  const { title: placeTitle } = locale(lang);
+  const directory = read(lang + "/regions/index.html");
+  const listed = [];
+  for (const region of regions) {
+    const path = href(lang, region);
+    const local = all.filter((p) => p[3] === region);
+    const entry = directory
+      .split('<a class="" href="' + path + '">')[1]
+      ?.split("</a>")[0];
+    assert.ok(entry?.includes(local.map(placeTitle).join(" · ")), path);
+    const html = read(path.slice(1) + "index.html");
+    const slugs = Array.from(
+      html.matchAll(/data-slug="([^"]+)"/g),
+      (m) => m[1],
+    );
+    assert.deepEqual(
+      slugs,
+      local.map((p) => p[0]),
+      path,
+    );
+    listed.push(...slugs);
+  }
+  assert.deepEqual(listed.sort(), all.map((p) => p[0]).sort(), lang);
   const titles = new Set();
   const descriptions = new Set();
   for (const id of pages) {

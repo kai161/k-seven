@@ -122,6 +122,44 @@ try {
   assert.ok(await p.isDisabled("[data-calendar]"));
   await p.click(".journey-lead a.dark");
   assert.match(await download("[data-offline]"), /故宫.*慕田峪长城/s);
+  await p.goto(origin + "/zh/");
+  assert.equal(await p.locator(".city-photos a").count(), 4);
+  assert.ok(await p.locator(".city-photos img").evaluateAll(images=> images.every(img=>img.height<=img.width)));
+  await p.focus(".start-trip");
+  await p.keyboard.press("Enter");
+  await p.waitForURL("**/zh/guides/");
+  await p.fill("#trip-start", "2028-12-30");
+  for (const path of [
+    ...guidePaths.slice(1),
+    ...cityTrips.map((t) => t.path),
+  ]) {
+    await p.selectOption("#plan-route", path);
+    const count = durations[guidePaths.indexOf(path) - 1] || 3;
+    assert.equal(await p.locator(".plan-preview li").count(), count);
+    assert.equal(
+      await p.locator(".plan-preview time").nth(2).getAttribute("datetime"),
+      "2029-01-01",
+    );
+    assert.equal(
+      await p.locator(".full-plan").getAttribute("href"),
+      "/zh/" + path + "/",
+    );
+    assert.ok(!p.url().includes("2028"));
+  }
+  await p.selectOption("#language", "en");
+  await p.waitForURL("**/en/guides/**");
+  assert.equal(await p.inputValue("#plan-route"), "guides/shanghai-3-days");
+  assert.match(
+    await download("[data-offline]"),
+    /Shanghai.*2029-01-01.*武康路/s,
+  );
+  assert.match(await download("[data-calendar]"), /DTEND;VALUE=DATE:20290102/);
+  await p.click(".full-plan");
+  await p.waitForSelector(".journey-city");
+  assert.equal(await p.inputValue("#trip-start"), "2028-12-30");
+  await p.goto(origin + "/en/routes/?route=invalid");
+  assert.equal(await p.inputValue("#plan-route"), "guides/beijing-3-days");
+  assert.ok(await p.locator(".plan-photo img").evaluate(img=>img.height<img.width));
   assert.deepEqual(errors, []);
   console.log("Guide pages, saved trip and IndexNow mock tests passed");
 } finally {

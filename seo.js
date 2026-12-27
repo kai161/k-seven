@@ -1,4 +1,4 @@
-import { all, spotText } from "./spots.js";
+import { all, placesInRegion, spotText } from "./spots.js";
 import { regions } from "./data.js";
 import { languages, locale } from "./locale.js";
 import { topics, headings, notes, shortNotes } from "./guide-data.js";
@@ -153,7 +153,7 @@ export function pageMetadata(lang, id, name, origin, indexable) {
   const j = languages.indexOf(lang);
   const place = all.find((p) => p[0] === id);
   const isRegion = regions.includes(id);
-  const local = isRegion ? all.filter((p) => p[3] === id) : [];
+  const local = isRegion ? placesInRegion(id) : [];
   const topic = topics.indexOf(id.split("/")[1]);
   const guide = allGuides.includes(id) && journey(lang, id);
   const list = (items) => new Intl.ListFormat(lang).format(items);

@@ -1,3 +1,4 @@
+import { dayTip, previewTrip } from "./journey-page.js";
 import { journey } from "./journeys.js";
 import { locale } from "./locale.js";
 import { all } from "./spots.js";
@@ -56,6 +57,35 @@ function calendar(id, days, dates) {
 }
 
 export function initTripFiles(lang, id, keys, record) {
+  const picker = document.querySelector("#plan-route");
+  if (!picker) return bindFiles(lang, id, keys, record);
+  const url = new URL(location.href);
+  const selected = url.searchParams.get("route");
+  if ([...picker.options].some((option) => option.value === selected))
+    picker.value = selected;
+  const input = document.querySelector("#trip-start");
+  function show(changed) {
+    const route = picker.value;
+    const date = input.value;
+    if (changed || selected === route)
+      document.querySelector(".plan-preview").innerHTML = previewTrip(
+        lang,
+        route,
+      );
+    bindFiles(lang, route, [], record);
+    if (changed) {
+      input.value = date;
+      input.dispatchEvent(new Event("input"));
+      const current = new URL(location.href);
+      current.searchParams.set("route", route);
+      history.replaceState(history.state, "", current);
+      record("route_selected", route);
+    }
+  }
+  picker.onchange = () => show(true);
+  show(false);
+}
+function bindFiles(lang, id, keys, record) {
   const offline = document.querySelector("[data-offline]");
   if (!offline) return;
   const input = document.querySelector("#trip-start");
@@ -84,15 +114,17 @@ export function initTripFiles(lang, id, keys, record) {
   }
   let dates = [];
   if (input) {
-    const { s, cities } = journey(lang, id);
-    const rows = document.querySelectorAll(".journey-city section");
+    const { s, cities, solo } = journey(lang, id);
+    const rows = document.querySelectorAll(
+      ".journey-city section, .plan-preview li",
+    );
     for (const { city, days: schedule } of cities) {
-      for (const stops of schedule) {
+      for (const [i, stops] of schedule.entries()) {
         const row = rows[days.length];
         addDay(
           s[4 + city] + " · " + row.querySelector("small").firstChild.data,
           stops,
-          row.querySelector("p").textContent,
+          dayTip(lang, solo, !i && city, stops),
         );
       }
     }
@@ -104,6 +136,7 @@ export function initTripFiles(lang, id, keys, record) {
       year: "numeric",
       timeZone: "UTC",
     });
+    const range = document.querySelector(".trip-range");
     const storageKey = "unfolds-start-" + id;
     function update() {
       const start = input.valueAsNumber;
@@ -114,6 +147,12 @@ export function initTripFiles(lang, id, keys, record) {
             )
           : [];
       button.disabled = !dates.length;
+      range.textContent = dates.length
+        ? format.formatRange(
+            new Date(dates[0]),
+            new Date(dates[days.length - 1]),
+          )
+        : "";
       rows.forEach((row, i) => {
         const time = row.querySelector("time");
         time.textContent = dates.length
@@ -139,7 +178,7 @@ export function initTripFiles(lang, id, keys, record) {
         "text/calendar",
         calendar(id, days, dates),
       );
-      record("calendar_export");
+      record("calendar_export", id);
     };
   } else addDay("", keys);
   offline.onclick = () => {
@@ -150,10 +189,16 @@ export function initTripFiles(lang, id, keys, record) {
       "china-" + id.split("/").pop() + ".txt",
       "text/plain",
       "\uFEFF" +
-        [document.querySelector("h1").textContent, ...lines, "China Unfolds"]
+        [
+          input
+            ? journey(lang, id).name
+            : document.querySelector("h1").textContent,
+          ...lines,
+          "China Unfolds",
+        ]
           .join("\n\n")
           .replaceAll("\n", "\r\n"),
     );
-    record("offline_export");
+    record("offline_export", id);
   };
 }

@@ -1,5 +1,8 @@
 ﻿import { languages } from "./locale.js";
 const copy = {
+  guides: "Guides|旅行攻略|Guías|Guias|Panduan|أدلة السفر|Guides|Reiseführer|旅行ガイド|Reisgidsen|Guide|여행 가이드",
+  planIntro: "Choose a route, set your dates and save a bilingual copy for offline use.|选好路线和出发日期，把每天的安排加入日历，或下载双语清单随身看。|Elige una ruta y las fechas y guarda una copia bilingüe sin conexión.|Escolha o roteiro e as datas e salve uma cópia bilíngue offline.|Pilih rute dan tanggal lalu simpan salinan dwibahasa untuk dibaca luring.|اختر مسارك وتواريخك واحفظ نسخة ثنائية اللغة للاستخدام دون اتصال.|Choisissez un itinéraire et vos dates, puis gardez une copie bilingue hors ligne.|Wähle Route und Reisedatum und speichere eine zweisprachige Kopie für unterwegs.|ルートと出発日を選び、オフラインで使える二言語の旅程を保存できます。|Kies je route en reisdata en bewaar een tweetalige versie voor offline gebruik.|Scegli itinerario e date e salva una copia bilingue da consultare offline.|경로와 날짜를 선택하고 두 언어로 된 일정을 오프라인으로 저장하세요.",
+
   calendar: "Add to calendar|添加到日历|Añadir al calendario|Adicionar ao calendário|Tambahkan ke kalender|أضف إلى التقويم|Ajouter au calendrier|Zum Kalender hinzufügen|カレンダーに追加|In agenda zetten|Aggiungi al calendario|캘린더에 추가",
   cityTrips: "City itineraries|城市路线|Itinerarios por ciudad|Roteiros por cidade|Rencana per kota|مسارات المدن|Itinéraires par ville|Städtereisen|都市別の旅程|Stedentrips|Itinerari per città|도시별 일정",
 

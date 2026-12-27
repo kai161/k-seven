@@ -1319,27 +1319,20 @@ body.relief-open {
   opacity: 0.45;
 }
 
-.region-highlight {
-  margin-block-start: 2rem;
-  display: grid;
-  gap: clamp(24px, 4vw, 64px);
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  align-items: start;
+.directory small {
+  color: var(--accent);
+  font-weight: 600;
 }
-.region-highlight .destination,
-.region-highlight .card {
-  max-width: none;
+.region .grid {
+  margin-block: 32px;
 }
-.region-highlight .visit {
-  margin: 0;
+.region details {
+  border-top: 1px solid var(--edge);
 }
-.region-highlight .visit > div:first-child {
-  padding-top: 0;
-}
-@media (max-width: 760px) {
-  .region-highlight {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.region summary {
+  padding-block: 18px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .terrain-view[data-mode="photo"] :is(canvas, .landmark, .sat-credit),

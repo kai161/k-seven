@@ -1,4 +1,6 @@
 const icons = {
+  calendar: "M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6",
   play: "M7 4l12 8-12 8z",
   pause: "M8 5v14M16 5v14",
   full: "M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6",
@@ -61,7 +63,7 @@ export function cover(slides, index, labels, title, region, url) {
   return `<section class="hero">
  <div class="backdrop">${photo(lead[0], title(lead), true)}</div>
  <div class="wrap hero-inner"><div class="intro"><h1 class="ts-title">${labels[61]}</h1>
- <p>${introduction[index]}</p><a href="#atlas" class="ts-button">${icon("map")}${index === 1 ? "查看全国地图" : labels[24]}</a></div>
+ <p>${introduction[index]}</p><div class="hero-actions"><a class="start-trip" href="${url("guides")}">${icon("calendar")}${labels[40]}</a><a href="#atlas" class="ts-button">${icon("map")}${index === 1 ? "查看全国地图" : labels[24]}</a></div></div>
  <div class="caption"><div aria-live="polite">${slides.map((q, i) => `<a href="${url(q[0])}" data-img="${q[0]}" ${i ? "hidden" : ""}>${icon("pin")}${title(q)} · ${region(q[3])}</a>`).join("")}</div>
  <div class="switch">${slides.map((q, i) => `<button data-slide="${i}" aria-label="${title(q)}" aria-pressed="${!i}"><img src="/photos/${q[0]}-thumb.webp" width="72" height="46" alt=""></button>`).join("")}</div></div></div></section>`;
 }

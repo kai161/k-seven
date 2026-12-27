@@ -1337,6 +1337,7 @@ export const extra = records.map(
   },
 );
 export const all = [...base, ...extra];
+export const placesInRegion = (id) => all.filter((place) => place[3] === id);
 export function spotText(p, j) {
   const t = labels.map((row) => row[j]);
   return [

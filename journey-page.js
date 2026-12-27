@@ -64,10 +64,75 @@ const advice = {
     "最后一天只安排短途散步。确认机场代码，留出取行李和前往航站楼的时间。",
   ],
 };
+const localTips = {
+  "wall-tiantan": [
+    "Start at the Temple of Heaven. Rest after lunch and head to Shichahai for an evening walk by the water.",
+    "上午逛天坛，午饭后休息，傍晚到什刹海沿湖散步。",
+  ],
+  "army-yongning-gate": [
+    "Start at the south gate. Walk a short stretch of the wall and come back before dinner. Keep the rest of the day free for arrival.",
+    "从永宁门上城墙，走一小段后原路返回。当天不排其他景点，方便抵达后安顿。",
+  ],
+  "army-shaanxi-history-museum": [
+    "Check museum availability first. If you cannot get a slot, start at the pagoda in the afternoon and stay for the evening lights.",
+    "先确认博物馆预约情况。若约不到，下午从大雁塔出发，傍晚逛大唐不夜城。",
+  ],
+  "panda-du-fu-caotang": [
+    "Spend the morning in the cottage gardens. Leave the alleys for lunch and skip them if you have a train to catch.",
+    "上午慢逛草堂，中午去宽窄巷子吃饭。若要赶车，可省去巷子。",
+  ],
+  "bund-yu-garden": [
+    "Visit the garden first. Leave time for lunch in the old town and walk along the Bund as the lights come on.",
+    "上午逛豫园，午饭留在老城厢，傍晚等灯光亮起再沿外滩散步。",
+  ],
+  "bund-shanghai-museum-east": [
+    "Check that your booking is for the East Museum. Pick one gallery to explore slowly, then head to the river at Lujiazui.",
+    "确认预约的是东馆，挑一个展厅细看，再到陆家嘴江边散步。",
+  ],
+};
+
+export function dayTip(lang, solo, transfer, keys) {
+  const { desc } = locale(lang),
+    j = languages.indexOf(lang);
+  const stops = keys.map((key) => all.find((p) => p[0] === key));
+  return (
+    ((solo && localTips[keys[0]]) || advice[keys[0]])?.[j] ||
+    (!solo && transfer ? journey(lang, "guides").s[9] + " " : "") +
+      stops
+        .map((p) => {
+          if (!p.parent) return desc(p);
+          const [, , time, why] = spotText(p, j);
+          return why + " (" + time + ")";
+        })
+        .join(" · ")
+  );
+}
+function tripTools(t) {
+  return `<div class="trip-tools"><label>${t("departureDate")}<input type="date" id="trip-start" min="1000-01-01" max="9999-12-15"></label><output class="trip-range" aria-live="polite"></output><button class="line" data-calendar title="${t("calendar")} · ICS" disabled>${icon("calendar")}${t("calendar")}</button><button class="line" data-offline title="${t("download")} · TXT">${icon("download")}${t("download")}</button></div>`;
+}
+export function previewTrip(lang, id) {
+  const { s, cities, hero, name, route, solo } = journey(lang, id);
+  const { title, labels: L } = locale(lang);
+  const place = (key) => all.find((p) => p[0] === key);
+  let day = 0;
+  const rows = cities.flatMap(({ city, days }) =>
+    days.map((keys) => {
+      const label = s[2].replace("#", ++day);
+      return `<li><small>${label}<time></time></small><a href="/${lang}/${id}/#day-${day}">${solo ? "" : s[4 + city] + " · "}${keys.map((key) => title(place(key))).join(" · ")}</a></li>`;
+    }),
+  );
+  return `<div class="plan-photo">${shot(place(hero), lang, title, true)}<strong>${solo ? name : route}</strong></div><ol>${rows.join("")}</ol><a class="full-plan" href="/${lang}/${id}/">${L[44]}${icon("next")}</a>`;
+}
+export function planner(lang) {
+  const t = translate(lang),
+    { labels: L } = locale(lang);
+  const options = [...cityTrips.map((c) => c.path), ...guidePaths.slice(1)];
+  return `<section class="planner"><div class="plan-form"><h2>${L[40]}</h2><p>${t("planIntro")}</p><label>${L[18]}<select id="plan-route">${options.map((id) => `<option value="${id}">${journey(lang, id).name}</option>`).join("")}</select></label>${tripTools(t)}</div><div class="plan-preview" aria-live="polite">${previewTrip(lang, options[0])}</div></section>`;
+}
 export function renderJourney(lang, id) {
   const t = translate(lang);
   const { s, n, name, route, cities, intro, hero, solo } = journey(lang, id);
-  const { title, desc, labels: L } = locale(lang),
+  const { title, labels: L } = locale(lang),
     j = languages.indexOf(lang);
   const url = (k) => "/" + lang + "/" + k + "/";
   const place = (k) => all.find((p) => p[0] === k);
@@ -86,7 +151,6 @@ export function renderJourney(lang, id) {
         )
         .join("<br>")
     : intro;
-  const tools = `<div class="trip-tools"><label>${t("departureDate")}<input type="date" id="trip-start" min="1000-01-01" max="9999-12-15"></label><button class="line" data-calendar disabled>${t("calendar")} · ICS</button><button class="line" data-offline>${t("download")} · TXT</button></div>`;
   const other = guidePaths
     .slice(1)
     .filter((k) => k !== id)
@@ -101,32 +165,6 @@ export function renderJourney(lang, id) {
         `<a href="${url("essentials/" + k)}">${headings[j].split("|")[i]}${icon("next")}</a>`,
     )
     .join("");
-  const localTips = {
-    "wall-tiantan": [
-      "Start at the Temple of Heaven. Rest after lunch and head to Shichahai for an evening walk by the water.",
-      "上午逛天坛，午饭后休息，傍晚到什刹海沿湖散步。",
-    ],
-    "army-yongning-gate": [
-      "Start at the south gate. Walk a short stretch of the wall and come back before dinner. Keep the rest of the day free for arrival.",
-      "从永宁门上城墙，走一小段后原路返回。当天不排其他景点，方便抵达后安顿。",
-    ],
-    "army-shaanxi-history-museum": [
-      "Check museum availability first. If you cannot get a slot, start at the pagoda in the afternoon and stay for the evening lights.",
-      "先确认博物馆预约情况。若约不到，下午从大雁塔出发，傍晚逛大唐不夜城。",
-    ],
-    "panda-du-fu-caotang": [
-      "Spend the morning in the cottage gardens. Leave the alleys for lunch and skip them if you have a train to catch.",
-      "上午慢逛草堂，中午去宽窄巷子吃饭。若要赶车，可省去巷子。",
-    ],
-    "bund-yu-garden": [
-      "Visit the garden first. Leave time for lunch in the old town and walk along the Bund as the lights come on.",
-      "上午逛豫园，午饭留在老城厢，傍晚等灯光亮起再沿外滩散步。",
-    ],
-    "bund-shanghai-museum-east": [
-      "Check that your booking is for the East Museum. Pick one gallery to explore slowly, then head to the river at Lujiazui.",
-      "确认预约的是东馆，挑一个展厅细看，再到陆家嘴江边散步。",
-    ],
-  };
   let day = 0;
   const timeline = cities
     .map(
@@ -134,17 +172,12 @@ export function renderJourney(lang, id) {
         `<section class="journey-city"><h2>${s[4 + city]}</h2><div>${days
           .map((keys, i) => {
             const stops = keys.map(place);
-            return `<section id="day-${++day}"><small>${s[2].replace("#", day)}${!solo && !i && city ? " · " + s[8] : ""}<time></time></small><h3>${stops.map((p) => `<a href="${url(p[0])}">${title(p)}</a>`).join(" · ")}</h3><p>${
-              ((solo && localTips[keys[0]]) || advice[keys[0]])?.[j] ||
-              (!solo && !i && city ? s[9] + " " : "") +
-                stops
-                  .map((p) => {
-                    if (!p.parent) return desc(p);
-                    const [, , time, why] = spotText(p, j);
-                    return why + " (" + time + ")";
-                  })
-                  .join(" · ")
-            }</p></section>`;
+            return `<section id="day-${++day}"><small>${s[2].replace("#", day)}${!solo && !i && city ? " · " + s[8] : ""}<time></time></small><h3>${stops.map((p) => `<a href="${url(p[0])}">${title(p)}</a>`).join(" · ")}</h3><p>${dayTip(
+              lang,
+              solo,
+              !i && city,
+              keys,
+            )}</p></section>`;
           })
           .join("")}</div></section>`,
     )
@@ -152,8 +185,8 @@ export function renderJourney(lang, id) {
   const stops = cities.flatMap((c) => c.days.flat()).join(",");
   return `<article class="wrap journal">
  <a class="crumb" href="${n ? url("guides") : "/" + lang + "/#atlas"}">${icon("back")}${n ? s[0] : L[0]}</a>
- <section class="journey-lead"><div><h1>${name}</h1>${n && !solo ? `<b>${route}</b>` : ""}<p>${overview}</p><a class="dark" href="${n ? url("trip") + "?stops=" + stops : "#city-trips"}">${n ? L[44] : L[18]}${icon("next")}</a></div>${shot(place(hero), lang, title, true)}</section>
- ${n ? tools + timeline + `<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a>` : ""}
+ ${n ? `<section class="journey-lead"><div><h1>${name}</h1>${!solo ? `<b>${route}</b>` : ""}<p>${overview}</p>${tripTools(t)}<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a></div>${shot(place(hero), lang, title, true)}</section>` : `<h1>${name}</h1>${planner(lang)}`}
+ ${n ? timeline + `<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a>` : ""}
  <section id="city-trips"><h2>${t("cityTrips")}</h2><div class="journey-menu">${cityMenu}</div></section>
  <section id="length"><h2>${L[18]}</h2><div class="journey-options">${other}</div></section>
  <section><h2>${s[10]}</h2><div class="journey-menu">${menu}</div></section></article>`;

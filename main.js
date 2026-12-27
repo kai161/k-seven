@@ -161,9 +161,9 @@ if (id === "home") {
   $("#find input").oninput = filter;
 }
 initGuide(lang, L);
-initTripFiles(lang, id, id === "saved" ? saved : stops, (event) => {
+initTripFiles(lang, id, id === "saved" ? saved : stops, (event, route) => {
   if (import.meta.env.PROD && import.meta.env.VITE_VERCEL_ENV === "production")
-    track(event, { lang, page: id });
+    track(event, { lang, page: id, route });
 });
 initExperience();
 const openShare = initSharing(L, content.name);

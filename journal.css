@@ -110,45 +110,150 @@
   }
 }
 
-.trip-tools {
-  display: flex;
-  align-items: end;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: clamp(16px, 2vw, 30px);
-  border-radius: var(--radius);
-  background: var(--wash);
-  margin-bottom: 36px;
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 5vw, 84px);
+  align-items: start;
+  margin-block: 32px 58px;
 }
+.plan-form {
+  background: var(--wash);
+  padding: clamp(20px, 3vw, 46px);
+  border-radius: var(--radius);
+}
+.plan-form h2 {
+  font-size: clamp(26px, 2.3vw, 36px);
+  margin-bottom: 10px;
+}
+.plan-form p {
+  color: var(--soft);
+  margin-bottom: 22px;
+}
+.trip-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 22px;
+}
+.plan-form .trip-tools {
+  margin-bottom: 0;
+}
+.plan-form label,
 .trip-tools label {
   display: grid;
+  grid-column: 1/-1;
   gap: 6px;
   font-size: 16px;
   font-weight: 600;
-  flex: 1;
-  min-width: min(200px, 100%);
+  min-width: 0;
 }
+.plan-form select,
 .trip-tools input,
 .trip-tools button {
-  background: white;
   color: var(--ink);
-  min-height: 50px;
-}
-.trip-tools input {
-  border: 1px solid var(--edge);
-  border-radius: var(--control);
-  padding: 10px;
-  font: inherit;
-  width: 100%;
+  min-height: 48px;
   min-width: 0;
+  width: 100%;
+  background: white;
+  padding: 10px 12px;
+  font: inherit;
+  border-radius: var(--control);
+  border: 1px solid #afc4bc;
+}
+.trip-tools button {
+  font-weight: 600;
+  line-height: 1.3;
+  font-size: 16px;
+}
+.trip-tools button svg {
+  flex: none;
 }
 .trip-tools button:enabled:hover {
   border-color: var(--ink);
+  background: var(--wash);
 }
 .trip-tools button:disabled {
   color: var(--soft);
   background: transparent;
+  border-color: var(--edge);
   cursor: default;
+}
+.plan-form button[data-offline] {
+  background: var(--ink);
+  color: white;
+}
+.plan-form button[data-offline]:hover {
+  background: #24534e;
+}
+.plan-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--forest);
+}
+.plan-photo img.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.9;
+  object-fit: cover;
+}
+.plan-photo strong {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 40px 20px 16px;
+  color: white;
+  background: linear-gradient(transparent, #081a1bea);
+  font-size: clamp(19px, 2vw, 28px);
+  line-height: 1.3;
+}
+.plan-preview ol {
+  list-style: none;
+  padding: 0;
+  max-height: 340px;
+  overflow: auto;
+}
+.plan-preview li {
+  display: grid;
+  gap: 3px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.plan-preview small {
+  color: var(--accent);
+  font-weight: 600;
+}
+.plan-preview a {
+  font-weight: 600;
+}
+.plan-preview a:hover {
+  text-decoration: underline;
+}
+.full-plan {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+  color: var(--accent);
+}
+.journey-lead {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 60px);
+}
+.journey-lead .photo {
+  aspect-ratio: 1.12;
+}
+@media (max-width: 850px) {
+  .planner,
+  .journey-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-photo img.photo {
+    aspect-ratio: 2.4;
+  }
+  .journey-lead .photo {
+    aspect-ratio: 1.8;
+  }
 }
 .saved [data-offline] {
   margin-block: 12px;
@@ -158,9 +263,13 @@
 }
 @media (max-width: 600px) {
   .trip-tools {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 8px;
+  }
+  .trip-tools button {
+    padding: 10px 6px;
+    font-size: 14px;
+    gap: 5px;
+    overflow-wrap: anywhere;
   }
   .saved .dark + [data-offline] {
     display: flex;
@@ -178,4 +287,134 @@
   text-decoration: underline;
   text-decoration-color: var(--edge);
   text-underline-offset: 4px;
+}
+
+.hero-actions,
+.start-trip,
+.featured-trips .row a,
+.city-photos h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-actions {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.start-trip {
+  background: white;
+  color: var(--forest);
+  text-shadow: none;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: var(--control);
+  font-weight: 650;
+}
+.start-trip:hover {
+  background: #ffe4d4;
+}
+.hero-actions .ts-button {
+  color: white;
+  background: #08262970;
+  box-shadow: inset 0 0 0 1px #ffffffab;
+}
+.hero-actions .ts-button:hover {
+  background: #102f30;
+}
+.flow > .featured-trips,
+.featured-trips {
+  margin-block: clamp(32px, 4vw, 60px);
+}
+.featured-trips .row {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.featured-trips .row a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.featured-trips p {
+  color: var(--soft);
+}
+.city-photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px var(--gap);
+  margin-top: 24px;
+}
+.city-photos .photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.city-photos h3 {
+  justify-content: space-between;
+  margin: 14px 0 6px;
+}
+.city-photos a:hover h3 {
+  color: var(--accent);
+}
+.city-photos p {
+  font-size: 15px;
+}
+.city-photos svg {
+  flex: none;
+}
+@media (min-width: 981px) and (max-width: 1350px) {
+  .bar nav {
+    font-size: 15px;
+    gap: 12px;
+  }
+  .language span {
+    display: none;
+  }
+  .language b {
+    display: inline;
+  }
+}
+@media (max-width: 900px) {
+  .city-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .hero-actions {
+    gap: 9px;
+  }
+  .hero-actions a {
+    font-size: 15px;
+    min-height: 46px;
+    padding: 10px 14px;
+    gap: 7px;
+  }
+  .hero-inner {
+    padding-block-start: clamp(145px, 26svh, 225px);
+  }
+  .city-photos h3 {
+    font-size: 18px;
+    gap: 4px;
+    margin: 10px 0 5px;
+  }
+  .city-photos p {
+    font-size: 14px;
+  }
+  .city-photos .photo {
+    aspect-ratio: 1.24;
+  }
+  .featured-trips .row a {
+    font-size: 15px;
+  }
+}
+
+.trip-range {
+  grid-column: 1/-1;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 15px;
+}
+.trip-range:empty {
+  display: none;
 }

@@ -1,12 +1,12 @@
 import { shareDialog } from "./sharing.js";
 import { journey, allGuides, cityTrips } from "./journeys.js";
-import { renderJourney } from "./journey-page.js";
+import { renderJourney, planner } from "./journey-page.js";
 import { experience } from "./immersive.js";
 import { topics, headings } from "./guide-data.js";
 import { atlasHead } from "./atlas.js";
 import { translate } from "./travel-text.js";
 import { guide, practical } from "./essentials.js";
-import { all, spotText } from "./spots.js";
+import { all, placesInRegion, spotText } from "./spots.js";
 import { moreSpots } from "./more-spots.js";
 import { visitInfo } from "./visit.js";
 import { shot, caption } from "./photography.js";
@@ -34,6 +34,7 @@ export function page(lang, id, list = []) {
   const share = btn("share", L[3], "line", "share");
   const p = all.find((q) => q[0] === id),
     r = regions.includes(id);
+  const count = (ps) => L[47] + " · " + ps.length.toLocaleString(lang);
   const t = translate(lang);
   const topic = id.split("/")[1];
   const guideTitle = journey(lang, "guides").name;
@@ -49,7 +50,7 @@ export function page(lang, id, list = []) {
             ? region(id)
             : L[{ home: 61, regions: 1, saved: 2, routes: 18, trip: 53 }[id]];
   const language = `<label class="language">${icon("globe")}<span>${displayNames[languages.indexOf(lang)]}</span><b>${lang.split("-")[0].toUpperCase()}</b>${icon("down")}<select id="language" aria-label="Language / 语言 / Idioma" dir="auto">${languages.map((l, i) => `<option value="${l}" ${l === lang ? "selected" : ""}>${displayNames[i]}</option>`).join("")}</select></label>`;
-  const header = `<header><div class="wrap bar">${link("home", brand, "brand")}<nav id="nav"><a href="${url("home")}#atlas">${L[0]}</a>${["regions", "routes", "essentials", "saved"].map((k, i) => link(k, k === "essentials" ? t(k) : (k === "saved" ? icon("heart") : "") + L[[1, 18, 0, 2][i]], id === k || (r && k === "regions") ? "current" : "")).join("")}</nav><div class="utility"><button aria-label="${L[3]}" title="${L[3]}" data-action="share">${icon("share")}</button>${language}<button id="menu" aria-label="${L[1]} / ${L[18]}" aria-controls="nav" aria-expanded="false">${icon("menu")}</button></div></div></header>`;
+  const header = `<header><div class="wrap bar">${link("home", brand, "brand")}<nav id="nav"><a href="${url("home")}#atlas">${L[0]}</a>${link("guides", t("guides"), allGuides.includes(id) ? "current" : "")}${["regions", "routes", "essentials", "saved"].map((k, i) => link(k, k === "essentials" ? t(k) : (k === "saved" ? icon("heart") : "") + L[[1, 18, 0, 2][i]], id === k || (r && k === "regions") ? "current" : "")).join("")}</nav><div class="utility"><button aria-label="${L[3]}" title="${L[3]}" data-action="share">${icon("share")}</button>${language}<button id="menu" aria-label="${L[1]} / ${L[18]}" aria-controls="nav" aria-expanded="false">${icon("menu")}</button></div></div></header>`;
 
   const tile = (q) =>
     `<div class="destination" data-slug="${q[0]}">${link(
@@ -73,6 +74,31 @@ export function page(lang, id, list = []) {
         "line",
       )
     : "";
+  const featuredTrips = () => `<section class="featured-trips">
+    <div class="row"><h2>${t("cityTrips")}</h2>${link("guides", guideTitle + icon("next"))}</div>
+    <p>${t("planIntro")}</p>
+    <div class="city-photos">${cityTrips
+      .map(({ path, hero }) => {
+        const g = journey(lang, path);
+        const stops = g.cities[0].days.map((day) =>
+          title(all.find((p) => p[0] === day[0])),
+        );
+        return link(
+          path,
+          shot(
+            all.find((p) => p[0] === hero),
+            lang,
+            title,
+          ) +
+            "<h3>" +
+            g.name +
+            icon("next") +
+            "</h3><p>" +
+            stops.join(" · ") +
+            "</p>",
+        );
+      })
+      .join("")}</div></section>`;
   let body = "";
   if (id === "home") {
     const slides = ["wall", "bund", "army", "panda"].map((key) =>
@@ -82,6 +108,7 @@ export function page(lang, id, list = []) {
       `<button data-view="${key}" aria-label="${L[n]}" title="${L[n]}">${glyph ? icon(glyph) : L[n]}</button>`;
     body = `${cover(slides, languages.indexOf(lang), L, title, region, url)}
 <div class="wrap flow">
+${featuredTrips()}
 <section id="atlas" tabindex="-1">${atlasHead(lang, L)}<div class="map-panel"><div class="tools">${view("out", 32, "minus") + view("in", 31, "plus") + view("reset", 28) + view("tilt", 45, "tilt")}<button data-full aria-pressed="false" aria-label="${["Fullscreen", "全屏", "Pantalla completa", "Tela cheia", "Layar penuh", "ملء الشاشة", "Plein écran", "Vollbild", "全画面", "Volledig scherm", "Schermo intero", "전체 화면"][languages.indexOf(lang)]}">${icon("full")}</button></div>${mapMarkup(L, region, url)}<div class="islands">${view("east", 29) + view("south", 30)}</div><div class="credit">GS(2019)1818 · <a href="/china.jpg" target="_blank">${L[33]}</a></div></div></section>
 <section class="prepare"><h2>${link("guides", guideTitle + icon("next"))}</h2>${link("essentials", t("check") + icon("next"), "dark")}</section>${slot("after-map")}
 <section id="find" tabindex="-1">${row("<h2>" + L[8] + "</h2>", '<label class="search-field">' + icon("search") + '<input type="search" aria-label="' + L[56] + '" placeholder="' + L[9] + '"></label>')}
@@ -108,22 +135,32 @@ export function page(lang, id, list = []) {
 ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terrain}${slot("detail")}
 <section class="near"><h2>${t("next")}</h2><p>${L[23]}</p>${near.map((q) => link(q[0], placePreview(q) + title(q) + "<span>" + distance(p, q) + " km</span>" + icon("next"))).join("")}</section><a href="${url("home")}#atlas" class="line">${L[57]}</a></article>`;
   } else if (r) {
-    const local = places.filter((q) => q[3] === id);
-    body = `<article class="wrap region">${link("regions", icon("back") + L[1], "crumb")}${row(heading(name, lang === "zh" ? id.replaceAll("-", " ") : local[0][4]), share)}${local.length === 1 ? `<section class="region-highlight">${cards(local)}${visitInfo(lang, local[0][0], L)}</section>` : `<p>${desc(local[0])}</p>${cards(local)}`}${local.map((q) => moreSpots(q, lang, L)).join("")}${terrain}${slot("region")}<a class="line" href="${url("home")}#atlas">${L[57]}</a></article>`;
+    const local = placesInRegion(id);
+    const subtitle = lang === "zh" ? id.replaceAll("-", " ") : local[0][4];
+    const highlights = local
+      .filter((q) => !q.parent)
+      .map(
+        (q) =>
+          `<details><summary>${title(q)} · ${L[48]}</summary>${visitInfo(lang, q[0], L)}</details>`,
+      )
+      .join("");
+    body = `<article class="wrap region">${link("regions", icon("back") + L[1], "crumb")}${row(heading(name, subtitle + " · " + count(local)), share)}${cards(local)}${highlights}${terrain}${slot("region")}<a class="line" href="${url("home")}#atlas">${L[57]}</a></article>`;
   } else if (id === "regions") {
     body =
       '<article class="wrap">' +
-      heading(name) +
+      heading(name, count(all)) +
       '<div class="directory">' +
       regions
         .map((k) => {
-          const ps = places.filter((q) => q[3] === k);
+          const ps = placesInRegion(k);
           return link(
             k,
             placePreview(ps[0]) +
               "<div><h3>" +
               region(k) +
-              "</h3><span>" +
+              "</h3><small>" +
+              count(ps) +
+              "</small><span>" +
               ps.map(title).join(" · ") +
               "</span></div>" +
               icon("next"),
@@ -135,7 +172,10 @@ ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terr
     body =
       '<article class="wrap">' +
       heading(name) +
-      link("guides", guideTitle + icon("next"), "line") +
+      planner(lang) +
+      '<h2 class="theme-title">' +
+      L[62] +
+      "</h2>" +
       routes.map(itinerary).join("") +
       "</article>";
   } else {
