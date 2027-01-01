@@ -1,4 +1,4 @@
-﻿import { journey, guidePaths, cityTrips } from "./journeys.js";
+import { journey, guidePaths, cityTrips, guideHeading } from "./journeys.js";
 import { translate } from "./travel-text.js";
 import { all, spotText } from "./spots.js";
 import { locale, languages } from "./locale.js";
@@ -132,9 +132,26 @@ export function planner(lang) {
   const options = [...cityTrips.map((c) => c.path), ...guidePaths.slice(1)];
   return `<section class="planner"><div class="plan-form"><h2>${L[40]}</h2><p>${t("planIntro")}</p><label>${L[18]}<select id="plan-route">${options.map((id) => `<option value="${id}">${journey(lang, id).name}</option>`).join("")}</select></label>${tripTools(t, lang)}</div><div class="plan-preview" aria-live="polite">${previewTrip(lang, options[0])}</div></section>`;
 }
+const paceAdvice = {
+  7: "Choose this week if the Great Wall and the Bund are your priorities. With one change of city, you can keep a full day for Mutianyu. If you land late, skip the first evening walk at Shichahai.",
+  10: "Is ten days enough for Beijing, Xi’an and Shanghai? This plan counts the moves on days 5 and 8 as part of the ten days. Keep the Terracotta Warriors on day 6. If you lose a day, shorten the Shanghai walks before squeezing the warriors into arrival day.",
+  14: "The extra four days go to Chengdu. Choose this route for pandas, tea in People’s Park and the gardens at Du Fu Cottage. For fewer hotel changes, stretch the ten-day plan over two weeks and keep the extra nights in your favourite cities.",
+};
+function dayRanges(g) {
+  let end = 0;
+  return g.cities
+    .map(({ city, days }) => {
+      const start = end + 1;
+      end += days.length;
+      return `<a href="#day-${start}">${g.s[4 + city]} · ${g.s[2].replace("#", start)}–${g.s[2].replace("#", end)}</a>`;
+    })
+    .join(" · ");
+}
 export function renderJourney(lang, id) {
+  const heading = guideHeading(lang, id);
   const t = translate(lang);
-  const { s, n, name, route, cities, intro, hero, solo } = journey(lang, id);
+  const current = journey(lang, id);
+  const { s, n, route, cities, intro, hero, solo } = current;
   const { title, labels: L } = locale(lang),
     j = languages.indexOf(lang);
   const url = (k) => "/" + lang + "/" + k + "/";
@@ -159,7 +176,7 @@ export function renderJourney(lang, id) {
     .filter((k) => k !== id)
     .map((k) => {
       const g = journey(lang, k);
-      return `<a href="${url(k)}">${shot(place(g.hero), lang, title)}<h3>${g.name} ${icon("next")}</h3><p>${g.route}</p></a>`;
+      return `<a href="${url(k)}">${shot(place(g.hero), lang, title)}<h3>${g.name} ${icon("next")}</h3><p>${g.route}</p>${lang === "en" && !n ? `<p class="pace">${paceAdvice[g.n]}</p>` : ""}</a>`;
     })
     .join("");
   const menu = topics
@@ -188,9 +205,9 @@ export function renderJourney(lang, id) {
   const stops = cities.flatMap((c) => c.days.flat()).join(",");
   return `<article class="wrap journal">
  <a class="crumb" href="${n ? url("guides") : "/" + lang + "/#atlas"}">${icon("back")}${n ? s[0] : L[0]}</a>
- ${n ? `<section class="journey-lead"><div><h1>${name}</h1>${!solo ? `<b>${route}</b>` : ""}<p>${overview}</p>${tripTools(t, lang)}${budgetLink(lang, id)}<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a></div>${shot(place(hero), lang, title, true)}</section>` : `<h1>${name}</h1>${planner(lang)}`}
+ ${n ? `<section class="journey-lead"><div><h1>${heading}</h1>${!solo ? `<b>${route}</b>` : ""}<p>${overview}</p>${!solo ? `<p class="day-ranges">${dayRanges(current)}</p>` : ""}${tripTools(t, lang)}${budgetLink(lang, id)}<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a></div>${shot(place(hero), lang, title, true)}</section>` : `<h1>${heading}</h1>${lang === "en" ? `<a class="line" href="#length">Compare 7, 10 and 14 days ${icon("down")}</a>` : ""}${planner(lang)}`}
  ${n ? timeline + `<a class="dark" href="${url("trip")}?stops=${stops}">${L[44]}${icon("next")}</a>` : ""}
  <section id="city-trips"><h2>${t("cityTrips")}</h2><div class="journey-menu">${cityMenu}</div></section>
- <section id="length"><h2>${L[18]}</h2><div class="journey-options">${other}</div></section>
+ <section id="length"><h2>${lang === "en" && !n ? "How many days do you need in China?" : L[18]}</h2><div class="journey-options">${other}</div></section>
  <section><h2>${s[10]}</h2><div class="journey-menu">${menu}</div></section></article>`;
 }

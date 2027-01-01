@@ -31,6 +31,14 @@ export function report(csv) {
     dailyMean: current,
     previousDailyMean: previous,
     gap: Math.max(0, 10000 - current),
+    meanAtTarget: current >= 10000,
+    daily: entries
+      .slice(-28)
+      .map(({ date, count }) => ({
+        date,
+        visitors: count,
+        atTarget: count >= 10000,
+      })),
     daysAtTarget: entries.slice(-28).filter((row) => row.count >= 10000).length,
   };
 }

@@ -1,3 +1,4 @@
+import { translate } from "./travel-text.js";
 import { initPreparation } from "./preparation.js";
 import { initLibrary } from "./route-library.js";
 import { searchIndex } from "./place-search.js";
@@ -41,15 +42,24 @@ let saved = [];
 try {
   saved = clean(JSON.parse(localStorage.getItem("unfolds-v1")));
 } catch {}
-const stops = clean(
-  new URLSearchParams(location.search).get("stops")?.split(","),
-);
+const requested = new URLSearchParams(location.search)
+  .getAll("stops")
+  .flatMap((value) => value.split(","));
+const stops = clean(requested);
+const skipped = id === "trip" && requested.length !== stops.length;
 const content =
   $("#app").children.length && !["trip", "saved"].includes(id)
     ? { name: document.title.split(" | ")[0] }
     : page(lang, id, id === "saved" ? saved : stops);
 if (!$("#app").children.length || ["trip", "saved"].includes(id))
   $("#app").innerHTML = content.html;
+if (skipped) {
+  const warning = document.createElement("p");
+  warning.setAttribute("role", "alert");
+  warning.textContent =
+    translate(lang)("skipped") + " (" + (requested.length - stops.length) + ")";
+  $(".saved .row").after(warning);
+}
 document.title = content.name + " | China Unfolds";
 document.documentElement.lang = lang;
 document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -73,6 +83,50 @@ function persist() {
     alert(L[64]);
     return false;
   }
+}
+const undoKey = "cu-stop-undo";
+function updateStops(next) {
+  const previous = saved;
+  saved = next;
+  if (persist()) return true;
+  saved = previous;
+  return false;
+}
+if (id === "saved") {
+  try {
+    const moved = sessionStorage.getItem("cu-moved");
+    sessionStorage.removeItem("cu-moved");
+    const position = saved.indexOf(moved);
+    if (position >= 0) document.querySelectorAll(".stop a")[position]?.focus();
+    const { key, index, remaining } = JSON.parse(
+      sessionStorage.getItem(undoKey) || "{}",
+    );
+    const place = places.find((q) => q[0] === key);
+    if (
+      place &&
+      !saved.includes(key) &&
+      Number.isInteger(index) &&
+      index >= 0 &&
+      index <= saved.length &&
+      remaining === saved.join()
+    ) {
+      const undo = document.createElement("button");
+      undo.className = "line";
+      undo.dataset.undo = "";
+      undo.textContent = translate(lang)("undo") + " · " + title(place);
+      undo.onclick = () => {
+        if (
+          clean(JSON.parse(localStorage.getItem("unfolds-v1"))).join() !==
+          remaining
+        )
+          return location.reload();
+        const next = saved.slice();
+        next.splice(index, 0, key);
+        if (updateStops(next)) location.reload();
+      };
+      $(".saved .row").after(undo);
+    } else sessionStorage.removeItem(undoKey);
+  } catch {}
 }
 const navSaved = $('#nav a[href$="/saved/"]');
 const countBadge = document.createElement("span");
@@ -178,6 +232,9 @@ function record(event, route) {
 }
 if (growth) {
   const actions = [
+    [".region-itineraries a", "region_guide_open"],
+    [".day-ranges a", "guide_city_jump"],
+    [".journey-options a", "length_guide_open"],
     [".retry-search", "search_retry"],
     [".route-library a", "saved_guide_open"],
     [".saved .resume a", "shared_guide_open"],
@@ -214,7 +271,7 @@ if (growth) {
   });
 }
 initTripFiles(lang, id, id === "saved" ? saved : stops, record);
-initLibrary(lang, id, stops);
+initLibrary(lang, id, skipped ? [] : stops);
 initPreparation(lang, L);
 initExperience();
 const openShare = initSharing(L, content.name);
@@ -275,14 +332,33 @@ document.addEventListener("click", async (e) => {
     timeout = setTimeout(() => notice.replaceChildren(), 2800);
   }
   if (a === "import") {
-    saved = clean([...stops, ...saved]);
-    if (persist()) location.assign(href(lang, "saved"));
+    if (updateStops(clean([...stops, ...saved])))
+      location.assign(href(lang, "saved"));
   }
-  if (a.startsWith("remove-") || a.startsWith("up-")) {
+  if (a.startsWith("remove-") || a.startsWith("up-") || a.startsWith("down-")) {
     const i = Number(a.split("-")[1]);
-    if (a.startsWith("remove")) saved.splice(i, 1);
-    else [saved[i], saved[i - 1]] = [saved[i - 1], saved[i]];
-    if (persist()) location.reload();
+    const next = saved.slice();
+    const removing = a.startsWith("remove");
+    const key = saved[i];
+    if (removing) next.splice(i, 1);
+    else {
+      const to = i + (a.startsWith("down-") ? 1 : -1);
+      if (!next[to]) return;
+      [next[i], next[to]] = [next[to], next[i]];
+    }
+    if (!updateStops(next)) return;
+    try {
+      if (removing)
+        sessionStorage.setItem(
+          undoKey,
+          JSON.stringify({ key, index: i, remaining: next.join() }),
+        );
+      else {
+        sessionStorage.removeItem(undoKey);
+        sessionStorage.setItem("cu-moved", key);
+      }
+    } catch {}
+    location.reload();
   }
   if (a === "speak") {
     try {

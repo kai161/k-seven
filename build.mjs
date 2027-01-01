@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import sharp from "sharp";
 import { key } from "./indexnow.mjs";
 import { createHash } from "node:crypto";
 import { pages, languages, locale } from "./locale.js";
@@ -39,13 +40,46 @@ if (
 )
   throw Error("Set SITE_URL to the HTTPS origin without a path");
 const origin = site.origin;
+// Add responsive candidates only to static, lazy-loaded destination cards.
+const thumbnails = new Map();
+const folder = "/photos/places/";
+for (const file of fs
+  .readdirSync("dist" + folder)
+  .filter((f) => f.endsWith("-900.webp"))) {
+  const src = folder + file;
+  const image = sharp("dist" + src);
+  const { width, height } = await image.metadata();
+  if (width <= 420) continue;
+  const thumb = src.replace("-900.webp", "-card.webp");
+  const output = await image
+    .resize({ width: 420 })
+    .webp({ quality: 80 })
+    .toFile("dist" + thumb);
+  if (output.size < fs.statSync("dist" + src).size)
+    thumbnails.set(
+      src,
+      `width="${width}" height="${height}" srcset="${thumb} 420w, ${src} ${width}w" sizes="auto, (max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw"`,
+    );
+}
+function responsiveCards(html) {
+  return html.replace(
+    /<img\b[^>]*\bsrc="(\/photos\/places\/[^"]+-900\.webp)"[^>]*>/g,
+    (tag, src) =>
+      thumbnails.has(src) &&
+      tag.includes('loading="lazy"') &&
+      !tag.includes("srcset=")
+        ? tag.slice(0, -1) + " " + thumbnails.get(src) + ">"
+        : tag,
+  );
+}
 const links = [];
 const fingerprints = {};
 for (const lang of languages) {
   const strings = locale(lang).labels;
   if (strings.length !== 68 || strings.some((v) => !v)) throw Error(lang);
   for (const id of pages) {
-    const { html, name } = page(lang, id);
+    const { html: markup, name } = page(lang, id);
+    const html = responsiveCards(markup);
     const canonical = origin + href(lang, id);
     const indexable = !["saved", "trip"].includes(id);
     const seo = pageMetadata(lang, id, name, origin, indexable);

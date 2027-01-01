@@ -1,5 +1,8 @@
-﻿import { languages } from "./locale.js";
+import { languages } from "./locale.js";
 const copy = {
+  moveDown: "Move down|下移|Bajar|Mover para baixo|Turunkan|تحريك لأسفل|Descendre|Nach unten|下へ|Omlaag|Sposta giù|아래로",
+  undo: "Undo removal|撤销移除|Deshacer eliminación|Desfazer remoção|Batalkan penghapusan|تراجع عن الحذف|Annuler la suppression|Entfernen rückgängig machen|削除を取り消す|Verwijderen ongedaan maken|Annulla rimozione|삭제 취소",
+  skipped: "Unknown or duplicate stops were skipped. Check the list before saving.|已跳过未知或重复地点，保存前请核对。|Se omitieron lugares desconocidos o repetidos. Revisa la lista antes de guardar.|Locais desconhecidos ou repetidos foram ignorados. Confira antes de salvar.|Tempat tak dikenal atau duplikat dilewati. Periksa sebelum menyimpan.|تم تخطي الأماكن المجهولة أو المكررة. راجع القائمة قبل الحفظ.|Lieux inconnus ou en double ignorés. Vérifiez avant d’enregistrer.|Unbekannte oder doppelte Orte übersprungen. Liste vor dem Speichern prüfen.|不明または重複した地点を除きました。保存前にご確認ください。|Onbekende of dubbele plaatsen overgeslagen. Controleer voor het opslaan.|Luoghi sconosciuti o duplicati ignorati. Controlla prima di salvare.|알 수 없거나 중복된 장소를 제외했습니다. 저장하기 전에 확인하세요.",
   nextTask:
     "Next task|下一项|Siguiente tarea|Próxima tarefa|Tugas berikutnya|المهمة التالية|Tâche suivante|Nächste Aufgabe|次の項目|Volgende taak|Prossima attività|다음 항목",
   people:

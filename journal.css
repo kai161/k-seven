@@ -586,3 +586,27 @@
 #checklist {
   scroll-margin-top: 84px;
 }
+
+.region-itineraries {
+  margin-block: 1.75rem 2.5rem;
+  overflow-wrap: anywhere;
+}
+.region-itineraries h2 {
+  font-size: 1.45rem;
+}
+.region-itineraries .journey-menu a {
+  gap: 0.6rem;
+}
+
+.day-ranges a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  padding-block: 0.25em;
+}
+.journey-city section[id] {
+  scroll-margin-top: 6rem;
+}
+.journey-options .pace {
+  margin-top: 0.65rem;
+}

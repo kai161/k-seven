@@ -62,7 +62,7 @@ export function initLibrary(lang, id, stops) {
         : "";
     }
     const resume = /** @type {HTMLElement} */ (
-      document.querySelector(".resume")
+      document.querySelector(".flow .resume")
     );
     if (resume) {
       let route;

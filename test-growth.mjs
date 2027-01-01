@@ -13,6 +13,21 @@ const r = report(csv(rows.toReversed()));
 assert.equal(r.previousDailyMean, 1);
 assert.equal(r.dailyMean, 2);
 assert.equal(r.gap, 9998);
+const mixed = report(
+  csv(
+    rows
+      .slice(-28)
+      .map(
+        (s, i) =>
+          s.split(",")[0] + "," + (i === 0 ? 9999 : i === 1 ? 10001 : 10000),
+      ),
+  ),
+);
+assert.equal(mixed.meanAtTarget, true);
+assert.equal(mixed.daily.length, 28);
+assert.equal(mixed.daysAtTarget, 27);
+assert.equal(mixed.daily[0].atTarget, false);
+assert.equal(mixed.daily[27].atTarget, true);
 assert.equal(report(csv(rows.slice(28))).previousDailyMean, null);
 for (const invalid of [
   rows.slice(0, 27),

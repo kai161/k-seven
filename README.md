@@ -117,3 +117,9 @@ npm run preview
 [产品](docs/PRODUCT.md) · [路线图](docs/ROADMAP.md) · [需求池](docs/BACKLOG.md) · [迭代](docs/ITERATIONS.md) · [增长](docs/GROWTH.md)
 
 构建后另运行 npm run typecheck、npm run test:journey、node test-growth.mjs、npm run test:travel、npm run test:guides 与 node audit/analytics.mjs。
+
+构建后运行 node test-stops.mjs 验证共享页、收藏与中文卡。PowerShell 设置 $env:ALL_LANGS="1" 后覆盖全部语言的桌面和手机视口。浏览器无法访问回环地址时，$env:STATIC_TEST="1" 可用于 npm test 的静态回归，该模式跳过实际 HTTP 根路径跳转。
+
+## 搜索专项回归
+
+构建后执行 npm run test:search。按语言检查公开页点击深度、正文来源和静态锚点，浏览器默认走查英文 360、1280 及高像素密度图片。设置 $env:ALL_LANGS="1" 后覆盖 12 种语言的桌面与手机。景点卡片小图由 build.mjs 使用 sharp 从本地 WebP 生成到 dist，不修改 public 源文件。

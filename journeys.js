@@ -153,3 +153,10 @@ export function journey(lang, id) {
     hero: !n ? "bund" : n === 10 ? "army" : n === 14 ? "panda" : "wall",
   };
 }
+
+export function guideHeading(lang, id) {
+  const { name, n, solo, route } = journey(lang, id);
+  if (lang !== "en") return name;
+  if (!n) return "China itineraries by trip length";
+  return solo ? route + " 3-Day Itinerary" : n + "-Day China Itinerary";
+}

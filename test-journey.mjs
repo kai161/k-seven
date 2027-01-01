@@ -66,6 +66,7 @@ try {
     assert.equal(await p.locator(".route-library a").count(), 1);
     await p.click(".route-library a");
     await p.click(".journey-lead .dark");
+    await p.waitForSelector(".saved .resume a", { state: "visible" });
     assert.equal(await p.locator(".saved .resume a").count(), 1);
     await go("trip/?stops=army,wall");
     assert.equal(await p.locator(".saved .resume a").count(), 0);

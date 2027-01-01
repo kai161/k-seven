@@ -83,6 +83,28 @@ try {
         ? [["budget_calculated", { lang: "en", page: "essentials/budget" }]]
         : [],
     );
+    for (const [id, selector, name] of [
+      ["Beijing", ".region-itineraries a", "region_guide_open"],
+      ["guides", ".journey-options a", "length_guide_open"],
+      ["guides/china-10-days", ".day-ranges a", "guide_city_jump"],
+    ]) {
+      await page.goto("http://127.0.0.1:4173/en/" + id + "/?q=private");
+      await page
+        .locator(selector)
+        .first()
+        .evaluate((a) => {
+          a.addEventListener("click", (e) => e.preventDefault());
+          a.click();
+        });
+      assert.deepEqual(
+        await page.evaluate(() =>
+          (window.vaq || [])
+            .filter(([type]) => type === "event")
+            .map(([, event]) => [event.name, event.data]),
+        ),
+        env === "production" ? [[name, { lang: "en", page: id }]] : [],
+      );
+    }
     assert.deepEqual(errors, []);
     console.log(env || "local", "passed");
     await page.close();

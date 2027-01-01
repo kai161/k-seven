@@ -1,6 +1,6 @@
 import { aliases } from "./discovery.js";
 import { shareDialog } from "./sharing.js";
-import { journey, allGuides, cityTrips } from "./journeys.js";
+import { journey, allGuides, cityTrips, guidePaths } from "./journeys.js";
 import { renderJourney, planner } from "./journey-page.js";
 import { experience } from "./immersive.js";
 import { topics, headings } from "./guide-data.js";
@@ -141,6 +141,32 @@ ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terr
 <section class="near"><h2>${t("next")}</h2><p>${L[23]}</p>${near.map((q) => link(q[0], placePreview(q) + title(q) + "<span>" + distance(p, q) + " km</span>" + icon("next"))).join("")}</section><a href="${url("home")}#atlas" class="line">${L[57]}</a></article>`;
   } else if (r) {
     const local = placesInRegion(id);
+    const cityIndex = cityTrips.findIndex((trip) =>
+      local.some((place) => place[0] === trip.hero),
+    );
+    const routesHere =
+      cityIndex < 0
+        ? ""
+        : [cityTrips[cityIndex].path, ...guidePaths.slice(1)]
+            .map((path) => {
+              const guide = journey(lang, path);
+              const index = guide.cities.findIndex((c) => c.city === cityIndex);
+              if (index < 0) return "";
+              const first =
+                1 +
+                guide.cities
+                  .slice(0, index)
+                  .reduce((sum, c) => sum + c.days.length, 0);
+              const label = guide.solo
+                ? guide.name
+                : guide.name +
+                  " · " +
+                  guide.s[4 + cityIndex] +
+                  " · " +
+                  guide.s[2].replace("#", first);
+              return `<a href="${url(path)}${guide.solo ? "" : "#day-" + first}"><span>${label}</span>${icon("next")}</a>`;
+            })
+            .join("");
     const subtitle = lang === "zh" ? id.replaceAll("-", " ") : local[0][4];
     const highlights = local
       .filter((q) => !q.parent)
@@ -149,7 +175,7 @@ ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terr
           `<details><summary>${title(q)} · ${L[48]}</summary>${visitInfo(lang, q[0], L)}</details>`,
       )
       .join("");
-    body = `<article class="wrap region">${link("regions", icon("back") + L[1], "crumb")}${row(heading(name, subtitle + " · " + count(local)), share)}${cards(local)}${highlights}${terrain}${slot("region")}<a class="line" href="${url("home")}#atlas">${L[57]}</a></article>`;
+    body = `<article class="wrap region">${link("regions", icon("back") + L[1], "crumb")}${row(heading(name, subtitle + " · " + count(local)), share)}${routesHere ? `<section class="region-itineraries"><h2>${t("guides")}</h2><div class="journey-menu">${routesHere}</div></section>` : ""}${cards(local)}${highlights}${terrain}${slot("region")}<a class="line" href="${url("home")}#atlas">${L[57]}</a></article>`;
   } else if (id === "regions") {
     body =
       '<article class="wrap">' +
@@ -199,7 +225,7 @@ ${experience(id, lang, L)}${practical(lang, p, L)}${moreSpots(p, lang, L)}${terr
           ps
             .map(
               (q, i) =>
-                `<div class="stop">${link(q[0], i + 1 + ". " + title(q))}<span>${i ? distance(q, ps[i - 1]) + " km" : ""}</span>${id === "saved" ? (i ? btn("up-" + i, L[41], "", "up") : "") + btn("remove-" + i, L[42], "", "close") : ""}</div>`,
+                `<div class="stop">${link(q[0], i + 1 + ". " + title(q))}<span>${i ? distance(q, ps[i - 1]) + " km" : ""}</span>${id === "saved" ? (i ? btn("up-" + i, L[41], "", "up") : "") + (i < ps.length - 1 ? btn("down-" + i, t("moveDown"), "", "down") : "") + btn("remove-" + i, L[42], "", "close") : ""}</div>`,
             )
             .join("") +
           "<p>" +

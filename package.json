@@ -9,6 +9,7 @@
     "test:guides": "node test-guides.mjs",
     "test": "node test-seo.mjs && node test.mjs",
     "test:seo": "node test-seo.mjs",
+    "test:search": "node audit/search.mjs && node test-search.mjs",
     "test:travel": "node test-travel.mjs",
     "dev": "vite",
     "build": "vite build && node build.mjs",

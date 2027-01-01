@@ -5,7 +5,7 @@ import { languages, locale } from "./locale.js";
 import { topics, headings, notes, shortNotes } from "./guide-data.js";
 import { translate } from "./travel-text.js";
 import { href } from "./pages.js";
-import { allGuides, journey } from "./journeys.js";
+import { allGuides, journey, guideHeading } from "./journeys.js";
 
 // Used at build time only. Each row describes the home, directory and routes pages.
 const overview = {
@@ -78,7 +78,47 @@ const escapeHTML = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 
+const itinerarySnippets = {
+  guides: [
+    "China Itineraries for 3, 7, 10 or 14 Days",
+    "Compare three days in one city with a week or two across China. Pick a route, add travel dates and download the daily plan.",
+  ],
+  "guides/beijing-3-days": [
+    "for First-Time Visitors",
+    "Pair the Forbidden City with Jingshan, spend day two at Mutianyu Great Wall and finish at the Temple of Heaven and Shichahai. Save the plan offline.",
+  ],
+  "guides/xian-3-days": [
+    "with the Terracotta Warriors",
+    "Start at Yongning Gate, set aside day two for the Terracotta Warriors and plan a final day around Shaanxi History Museum and the Giant Wild Goose Pagoda.",
+  ],
+  "guides/chengdu-3-days": [
+    "with Pandas and Teahouses",
+    "Plan a morning at Chengdu Panda Base, slow down in People’s Park and pair Wuhou Shrine with Jinli. Download all three days with Chinese place names.",
+  ],
+  "guides/shanghai-3-days": [
+    "from Yu Garden to the Bund",
+    "Visit Yu Garden and the Bund on day one, explore Pudong on day two and leave the last day for Wukang Road. Add dates or save the route offline.",
+  ],
+  "guides/china-7-days": [
+    "for Beijing and Shanghai",
+    "Split a week between four days in Beijing and three in Shanghai. See where the Great Wall and the Bund fit and export the route to your calendar.",
+  ],
+  "guides/china-10-days": [
+    "with Beijing, Xi’an and Shanghai",
+    "Spend four days in Beijing, three in Xi’an and three in Shanghai. See which days include a city change and when to visit the Terracotta Warriors.",
+  ],
+  "guides/china-14-days": [
+    "for Four Cities",
+    "Add four days in Chengdu to a Beijing, Xi’an and Shanghai route. Follow the two-week plan day by day and save Chinese place names for offline use.",
+  ],
+};
 const searchSummaries = {
+  "essentials/budget": [
+    "Estimate your China trip cost per person and for the group. Enter your own daily spending, transport and shared costs, then download the breakdown.",
+  ],
+  essentials: [
+    "Prepare for a first trip to China with a 12-item checklist covering entry, payments, internet access, train travel and useful Mandarin phrases.",
+  ],
   panda: [
     "Compare morning and afternoon entry at Chengdu Panda Base, book with a passport and find the south gate from Panda Avenue station.",
     "比较成都熊猫基地上午和下午入园时段，了解护照预约、退票方式，以及如何从熊猫大道站前往南门。",
@@ -101,6 +141,9 @@ const searchSummaries = {
   ],
 };
 const searchTitles = {
+  "essentials/budget": [
+    "China Trip Budget Calculator for Solo and Group Travel",
+  ],
   home: ["China Travel Guide & Interactive Map", "中国旅游指南与互动景点地图"],
   regions: ["Where to Go in China by Region", "中国各地旅游景点与目的地推荐"],
   routes: [
@@ -200,14 +243,18 @@ export function pageMetadata(lang, id, name, origin, indexable) {
     context = guide.n && !guide.solo ? guide.route : labels[18];
     if (guide.n) trail.push(["guides", guide.s[0]]);
   }
+  const snippet = lang === "en" && itinerarySnippets[id];
+  if (snippet) description = snippet[1];
   if (id !== "home") trail.push([id, name]);
   const preferred =
     lang === "en" && place?.parent && aliases[id]
       ? aliases[id][0] + " (" + name + ")"
       : name;
   const pageTitle =
-    (searchTitles[id]?.[j] ||
-      (indexable ? preferred + " · " + context : name)) + " | China Unfolds";
+    (snippet
+      ? (guide.n ? guideHeading(lang, id) + " " : "") + snippet[0]
+      : searchTitles[id]?.[j] ||
+        (indexable ? preferred + " · " + context : name)) + " | China Unfolds";
   const tags = [
     `<title>${escapeHTML(pageTitle)}</title>`,
     `<meta name="description" content="${escapeHTML(description)}">`,

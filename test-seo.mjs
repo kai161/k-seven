@@ -52,6 +52,8 @@ for (const lang of languages) {
   for (const id of pages) {
     const path = href(lang, id);
     const html = read(path.slice(1) + "index.html");
+    for (const [, src] of html.matchAll(/srcset="([^"]+-card\.webp) 420w/g))
+      assert.ok(existsSync("dist" + src), src);
     const head = html.slice(0, html.indexOf("</head>"));
     if (token)
       assert.ok(

@@ -84,12 +84,26 @@ export function attachPocket(lang, offline, days, dates, record, id) {
     copy.textContent = L[34];
   };
   select.onchange = show;
-  button.onclick = () => {
+  const open = () => {
     show();
     dialog.showModal();
     select.focus();
     record("pocket_open", id);
   };
+  button.onclick = open;
+  document.querySelectorAll(".saved .stop").forEach((row, i) => {
+    const trigger = document.createElement("button");
+    trigger.className = "line";
+    trigger.dataset.show = String(i);
+    trigger.textContent = t("showStops");
+    trigger.setAttribute("aria-label", t("showStops") + " · " + items[i].name);
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.onclick = () => {
+      select.selectedIndex = i;
+      open();
+    };
+    row.querySelector("span").after(trigger);
+  });
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(items[select.selectedIndex].cn);
